@@ -108,6 +108,10 @@
     {
       "date": "2026-09-19",
       "summary": "Improved object-picking docs: documented how conditions comparing two objects filter picked instances, including the asymmetric behavior of inverted conditions (only the first object is filtered)"
+    },
+    {
+      "date": "2026-11-29",
+      "summary": "Improved screenshot docs (desktop-only limitation, automatic .png extension, fixed stray apostrophe) and fixed filesystem docs (duplicate 'Delete a file' heading, copy-paste 'should be saved' errors in load actions)"
     }
   ]
 }
