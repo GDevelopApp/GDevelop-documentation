@@ -130,6 +130,12 @@ A car usually weight about 1,500 kg. It can be a good value to start
 
 When a car jumps off from a slope, you may want to give back control to the player by making quickly it go back on the road. It's better to use the gravity scale instead of the mass for this because it won't affect the car acceleration and collision.
 
+### Tune the steering and the suspension
+
+The **steer return speed** controls how fast the wheels straighten up when the player stops steering, and the **max cornering force** limits how hard the car can turn before it starts to slip.
+
+The suspension affects how the car reacts to bumps and slopes: the **suspension travel** is how far the wheels can move up and down, the **suspension frequency** controls how stiff it is, and the **suspension damping** sets how quickly it stops bouncing.
+
 ### Avoid cars to slip when it turns
 
 **Friction**
@@ -150,6 +156,8 @@ You set the **engine inertia** to adjust how fast the car accelerate:
 The **max engine speed** allows to adjust how fast a car can go.
 
 The **max engine torque** allows to climb slopes faster.
+
+The car shifts gears automatically. You can tune this with the **engine speed to shift up** and **engine speed to shift down**, and set the **gear switch duration** to control how long the car is left without engine power while changing gears.
 
 !!! tip
 
