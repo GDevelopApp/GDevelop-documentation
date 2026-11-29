@@ -60,6 +60,10 @@ The condition can be then used in the scene:
 
 By doing this for more complex needs, you can break down game menus or even gameplay objects (like a player character, complex obstacles, enemies, etc...) into custom object that can be edited independently. Your scene stays simple and only focused on the high level details of your game.
 
+## Dialogs and interfaces above each other
+
+When a custom object is a dialog, a menu or another part of the interface, add the "Interface element" behavior to it (or to its background): the objects under it won't react to the clicks and touches, and only the dialog opened last will react to the keyboard and the gamepad. Read [Interface elements](/gdevelop5/objects/custom-objects-prefab-template/interface-elements) to learn more.
+
 ## Change the default size of a custom object
 
 The grey rectangle on the scene is the custom object default size. Your can change this size by clicking on the button on the top right corner.
