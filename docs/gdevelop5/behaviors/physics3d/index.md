@@ -155,6 +155,14 @@ The **max engine torque** allows to climb slopes faster.
 
 	**Friction**, **gravity scale** and **mass override** also change how fast cars move. Make sure you have followed the steps described in the above sections first.
 
+### Fine-tune the steering, suspension and gears
+
+A few extra properties help to get the exact feeling you want for the car:
+
+- **Steer return speed** sets how fast the wheels go back to the center when the player stops turning. **Max cornering force** limits how hard the car can turn before it slides, for a more or less arcade feeling.
+- The **suspension** properties (**travel**, **frequency** and **damping**) control how the car reacts to bumps and slopes: a softer suspension absorbs the terrain, while a stiffer one keeps the car flat but bouncier.
+- The **gearbox** properties let you simulate gears: **gear switch duration** is the time without power while shifting, and the **engine speed to shift up/down** decide when the car changes gear.
+
 
 ## Concepts used in Physics
 

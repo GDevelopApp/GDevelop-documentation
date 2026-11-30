@@ -44,7 +44,7 @@ Choose an extension name, custom object name and validate. This will open a new 
 
 If you started creating events using these objects, you must rework them. Indeed, the objects are now hidden inside the new custom object (they are called "children"). In most cases, you want to add 2 type of "functions" to your custom object:
 
-- A **doStepPostEvents** function that are events launched at every frame - much like scene events. They can do logic on the child objects. For example, it could rotate them, animate them or something else.
+- A **doStepPreEvents** or **doStepPostEvents** function that are events launched at every frame - much like scene events. They can do logic on the child objects. For example, it could rotate them, animate them or something else. Use **doStepPreEvents** to run the logic before the scene events of the frame, and **doStepPostEvents** to run it after.
 - One or more **action** or **condition**. If your scene wants to manipulate a child, or use a condition on it, it's a good sign that you need to "expose" this through a custom **action** or **condition**.
 
 This is an example of a condition made inside a custom object:
