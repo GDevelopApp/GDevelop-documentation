@@ -155,6 +155,15 @@ The **max engine torque** allows to climb slopes faster.
 
 	**Friction**, **gravity scale** and **mass override** also change how fast cars move. Make sure you have followed the steps described in the above sections first.
 
+### Fine tune the steering and the game feel
+
+A few extra properties help to get the controls you want:
+
+- **Max cornering force** reduces the steering as the car goes faster, so it keeps turning without slipping. A value around `2` feels like an arcade racing game, while `0` removes any limit.
+- **Steer return speed** sets how fast the wheels straighten when the player releases the steering.
+- The **gears** are handled automatically: use **Engine speed to shift up** and **Engine speed to shift down** to change when the car switches gear, and **Gear switch duration** for how long the engine loses power during a switch.
+- The **suspension** (travel, frequency and damping) controls how the car reacts to bumps and jumps. Increase the suspension frequency together with the gravity scale, otherwise the car rests on its suspension stops.
+
 
 ## Concepts used in Physics
 
