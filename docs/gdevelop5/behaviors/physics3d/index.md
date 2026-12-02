@@ -151,9 +151,17 @@ The **max engine speed** allows to adjust how fast a car can go.
 
 The **max engine torque** allows to climb slopes faster.
 
+The car has an automatic gearbox: set the **engine speed to shift up** and **engine speed to shift down** to decide when gears change, and the **gear switch duration** for the short loss of power while shifting.
+
 !!! tip
 
 	**Friction**, **gravity scale** and **mass override** also change how fast cars move. Make sure you have followed the steps described in the above sections first.
+
+### Tune the steering and the suspension
+
+The **steer return speed** controls how fast the wheels straighten when the steering is released, and the **max cornering force** progressively reduces the steer angle at high speed so the car keeps turning without spinning out (a smaller value feels more like an arcade racing game).
+
+The suspension can be tuned with the **suspension travel** (how far the wheels move up and down), the **suspension frequency** (how stiff it is) and the **suspension damping** (how quickly it stops bouncing).
 
 
 ## Concepts used in Physics
