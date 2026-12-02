@@ -7,6 +7,10 @@ This extension lets you save a screenshot of the running game in a specified fol
 
 Note: As of GDevelop 5.0.0-beta92 the screenshot action is no longer an extension. Just add an action and search for `screenshot` or go to `Other Actions`/`Screenshot`/`Take screenshot`.
 
+!!! warning
+
+    Taking a screenshot is only supported when the game runs on **Windows, Linux or macOS** (preview or desktop export). It does not work in a web game or on mobile, because the action writes a file directly to the computer's file system.
+
 ### Actions
 
 #### Take screenshot
@@ -20,6 +24,8 @@ Use this action to save a screenshot of everything which is currently drawn on t
 The save path needs to be an absolute path on the file system (Like "C:\MyFolder\MyScreenshot.png" on Windows)'
 
 Relative paths are not supported.
+
+The image is always saved as a *png* file. If the save path does not end with `.png`, the extension automatically adds it for you.
 
 !!! note
 
