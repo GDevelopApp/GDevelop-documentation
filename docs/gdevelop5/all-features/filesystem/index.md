@@ -192,6 +192,16 @@ It is advised to use the expressions for special folders (see below) to keep you
 
 ** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
 
+---
+
+####  Read a directory
+This action reads the contents of a directory (all the files and sub-directories it contains) and stores them in a variable. It runs asynchronously.
+== Parameters ==
+** Directory path: ** The absolute path to the directory to read.
+It is advised to use the expressions for special folders (see below) to keep your game platform independent.
+
+** Variable to store the result: ** The variable is set to an array containing the name of every file and sub-directory found in the directory. If an error occurs, it is set to the text 'error' instead.
+
 ## Expressions
 These expressions return the path to special folders on the users' operating system. If you use these expressions for loading and saving files it will be guaranteed to work on all supported operating systems. (Currently Windows, Linux, and macOS)
 !!! tip
@@ -202,8 +212,10 @@ This expression returns the operating system independent path to the _Desktop_ f
 ####  Documents folder
 This expression returns the operating system independent path to the _Documents_ folder of the user that runs your game.
 This is the standard folder for storing documents.
-####  This games executable folder
+####  Game executable folder
 This expression returns the operating system independent path to the folder where your game is being executed from.
+####  Game executable file
+This expression returns the operating system independent path to your game executable file itself (not just the folder containing it).
 ####  Pictures folder
 This expression returns the operating system independent path to the _Pictures_ folder of the user that runs your game.
 This is the standard folder for storing images.
@@ -213,9 +225,19 @@ This folder is used for temporary files that your operating system can delete at
 ####  Userdata folder
 This expression returns the operating system independent path to the _UserData_ folder of the user that runs your game.
 This folder is used for storing application settings.
+####  User's Home folder
+This expression returns the operating system independent path to the _Home_ folder of the user that runs your game.
 ####  Path delimiter
 This expression returns the operating system independent path delimiter character. ("\" on Windows and "/" on Linux and macOS).
 Use this expression to build cross-platform file paths that can be accessed on all supported operating systems.
+
+The following expressions extract a specific part of an existing path. They are handy when working with a path returned by another action, such as a file picked from a directory listing.
+####  Get directory name from a path
+This expression returns the portion of the given path that represents the directories, without the ending file name.
+####  Get file name from a path
+This expression returns the name of the file (with its extension, if any) from the given path.
+####  Get the extension from a file path
+This expression returns the extension of the file designated by the given path, including the period. For example `".txt"`.
 
 ## Example
 In order to save a screenshot to the _Pictures_ directory you could write:
