@@ -43,7 +43,13 @@ If the object is scaled to be larger in pixels than the image used, then the obj
 
 ![](tiled-sprite-100100.png)
 
-You can use events to change the scale and position of a tiled sprite object, and tiled sprites also have actions of their own: the **offsets** scroll the image inside the object without moving the object. This is often used for scrolling backgrounds (like the ground or the clouds of an endless runner) and similar effects.
+You can use events to change the scale and position of a tiled sprite object, and tiled sprites also have actions of their own: the **Image X Offset** and **Image Y Offset** scroll the image inside the object without moving the object. This is often used for scrolling backgrounds (like the ground or the clouds of an endless runner) and similar effects: gradually increasing the offset every frame makes the texture appear to move while the object stays in place.
+
+Other runtime actions let you adjust the appearance of the object:
+
+* **Opacity** (0-255) makes the object more or less transparent, for fade-in/fade-out effects.
+* **Tint color** multiplies the image by a color, which is useful for flashing or recoloring the texture (for example, a damage flash on a repeating wall).
+* **Change the image** replaces the texture shown by the object with another image resource, allowing you to reuse the same object for different repeating backgrounds or tiles.
 
 ## Examples
 
