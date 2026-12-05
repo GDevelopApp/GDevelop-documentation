@@ -255,6 +255,8 @@ It will result in it being disabled on the other players' games, but still activ
 
     A good example of this is the behavior **SmoothCamera**. If you have a camera that follows the player, you might want to disable the synchronization of this behavior, so that each player has their own camera following their own character.
 
+If you create your own [behavior as an extension](/gdevelop5/extensions/create), you can uncheck **Synchronized over the network by default** in its settings. This is useful for behaviors reacting to the inputs of the player (keyboard, mouse or touch): their state is then not sent to other players, and they can stay deactivated on the objects owned by other players.
+
 ### Setting ownership of objects
 
 The main action you will use during your game will be **Change player object ownership**. This action allows you to change the owner of an object, so that the proper player can be in charge of the object.
