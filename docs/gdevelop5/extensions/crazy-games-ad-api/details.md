@@ -39,17 +39,21 @@ CrazyGames games must be playable even if an ad blocker exists. To avoid blockin
 ## Banners
 ### Request a Banner
 
-An ad banner can be placed with X and Y position and use a part of the game screen. CrazyGames serves banners in these sizes: `728x90`, `300x250`, `320x50` and `468x60`. The other sizes offered by the action are not served by CrazyGames.
+An ad banner can be placed with X and Y position and use a part of the game screen. The **Display a banner** action offers the sizes served by CrazyGames: `728x90`, `300x250`, `320x50`, `468x60` and `320x100`.
 
 ![](ad_example.png)
 
 !!! warning
 
-    The same banner can be displayed again only 20 seconds after its last display. If it is requested before that, an error is returned in the debugger and is also readable with the **Get last error** expression, which returns a string.
+    The same banner can be displayed again only 20 seconds after its last display. If it is requested before that, an error is returned in the debugger and is also readable with the **Get last error** and **Last error code** expressions (the code is then `bannerCooldown`).
 
     The banner must also be fully inside the game window, otherwise it won't be displayed.
 
-Banners are not available in every session: CrazyGames doesn't show them during Basic Launch, in Kids mode or when the game runs in the CrazyGames mobile app. Your game must work without them, and the **Get last error** expression explains why a banner wasn't shown.
+Banners are not available in every session: CrazyGames doesn't show them during Basic Launch, in Kids mode or when the game runs in the CrazyGames mobile app. Your game must work without them, and the **Last error code** expression explains why a banner wasn't shown.
+
+### Request a responsive banner
+
+The **Display a responsive banner** action takes an area of the screen (position, width and height) and lets CrazyGames show the banner size that fits best in it. Use it when the space available for the banner changes with the screen size.
 
 ### Clearing the Banners
 
@@ -60,13 +64,21 @@ There are two possible actions for clearing banners:
 
 ## Game
 
-### Game Settings
+### Mute audio
 
-The game can have setting(s) for:
+Players can mute the audio of the games on CrazyGames, and every game must respect this setting. The extension does it for you: as soon as the SDK is loaded, it mutes all the sounds and musics of the game when CrazyGames asks for it, and unmutes them when the player changes the setting back. This setting takes priority over the audio settings of your game: changing the volume in your events doesn't bring the sound back.
 
-| Setting | Expression |  |
-|-----|-----|-----|
-| Is the chat disabled | See the expression in [the references](/gdevelop5/extensions/crazy-games-ad-api/#expressions). ||
+Use the condition **Audio is muted by CrazyGames** to show this state in the audio settings of your game.
+
+![](crazy-games-mute-audio-events.png)
+
+!!! tip
+
+    To test it, add `?muteAudio=true` to the address of your game when it runs locally.
+
+### Chat setting
+
+Use the expression **Is the user chat disabled** to know if the player prefers the chat disabled. If your game has a chat, disable it in this case.
 
 ### Gameplay start/stop
 
@@ -82,6 +94,17 @@ Celebrate special moments in the game with sparkling confetti. Celebrate the def
 
 ![](HappyTime.png)
 
+### Game progress
+
+Use the **Report game progress** action to tell CrazyGames how much of the game the player has completed, as a percentage from 0 to 100.
+
+### Offline mode
+
+The condition **Playing offline** is true when the game runs from a copy downloaded in the CrazyGames app. Hide the features that need an internet connection in this case.
+
+### Game context
+
+The **Set a game context value** action attaches a value about the state of the game (the level, the game mode...) to the feedback reports that players send to CrazyGames. It helps understand in which situation a problem happened. The **Clear the game context** action removes all these values.
 
 ### Multiplayer Features
 
@@ -91,20 +114,33 @@ Use the expression **Is instantly joining a lobby** to determine if the player s
 
 If the expression returns true, your game should immediately switch to multiplayer mode.
 
+### Room data
+
+Tell CrazyGames which multiplayer room the player is in with the **Update the room** action, and if friends can join it. CrazyGames then shows the invite options to the player. When the player leaves the room, use the **Leave the room** action.
+
+![](crazy-games-room-data-events.png)
+
+Friends who accept the invite get the room id in the invite parameter `roomId`:
+
+- If the game was opened from the invite link, the condition **Game started from an invite** is true and the expression **Get invite parameters** gives the room id.
+- If the friend was already playing, the condition **Invite just accepted** is true for one frame and the expression **Accepted invite parameter** gives the room id.
+
+![](crazy-games-invite-accepted-event.png)
+
 ### Invite Link
 
 Returns a URL to invite friends to join your game session. This URL can be added to the clipboard or displayed in the game to let the user select it.
 
 ### Invite Button
 
-Display on CrazyGames website a popup containing the invite link with a copy button. This is very useful in a multiplayer game to give a friend the possibility to join a session quickly. 
+!!! warning
+
+    CrazyGames replaces the invite button with [room data](#room-data), and the **Display invite button** and **Hide invite button** actions are deprecated. Use the **Update the room** action in new games.
+
+Display on CrazyGames website a popup containing the invite link with a copy button. This is very useful in a multiplayer game to give a friend the possibility to join a session quickly.
 
 ![](invite_button_crazygames.png)
 ![](invite-popup.png)
-
-!!! warning
-
-    CrazyGames is deprecating the invite button in favour of [room data](https://docs.crazygames.com/sdk/game/#room-data), which this extension doesn't support yet.
 
 
 
@@ -138,11 +174,30 @@ Once availability is confirmed and the user is logged in, the game can access th
 
 !!! note
 
-    The user token returned by this extension is signed with CrazyGames' legacy key. If your server verifies the token, use the legacy public key at [https://sdk.crazygames.com/publicKey.json](https://sdk.crazygames.com/publicKey.json), as explained in [Verify the token](https://docs.crazygames.com/sdk/user/#verify-the-token).
+    The user token returned by this extension is signed with the `IN_GAME_AUTH` key recommended by CrazyGames. If your server verifies the token, use the keys at [https://userportal.crazygames.com/.well-known/jwks.json](https://userportal.crazygames.com/.well-known/jwks.json), as explained in [Verify the token](https://docs.crazygames.com/sdk/user/#verify-the-token). Before version 3.2.0 of the extension, the token was signed with the legacy key.
 
 ### Account link prompt
 
 **Show account link prompt** action is made for supporting advanced account use cases, you'll need to handle account linking between the CrazyGames account and the other providers. Check [User linking page](https://docs.crazygames.com/sdk/user-linking/user-linking-html5-v3/) to find out more about user account linking.
+
+### Friends list
+
+The **Load the friends list** action loads a page of the friends of the signed-in player into a variable. The variable is a structure with:
+
+- `friends`: an array of friends, each with an `id`, a `username` and a `profilePictureUrl`.
+- `page`, `size`, `hasMore` and `total`: use `hasMore` to know if another page must be loaded.
+
+A page holds 50 friends at most.
+
+## Leaderboard
+
+Games invited to the CrazyGames leaderboards can submit the scores of their players with the **Submit a score** action. The action encrypts the score with the encryption key of the leaderboard, as CrazyGames requires: copy this key from the leaderboard settings of the [CrazyGames Developer Portal](https://developer.crazygames.com/games).
+
+![](crazy-games-leaderboard-event.png)
+
+!!! note
+
+    CrazyGames always accepts the submission and checks the score on its servers: the range of scores and the cooldown between two submissions are set in the leaderboard settings. In the QA tool, a `submitScore` line appears in the log for each submission.
 
 ## Data
 
@@ -151,7 +206,11 @@ The data allows saving and retrieving user progress. For players logged in to Cr
 For guest players, the data is stored in the browser. When a guest logs in, CrazyGames automatically transfers their guest progress to their account if they haven't played the game with that account before.
 
 To save data, use the **Save session data** action.
-A parameter name will be requested to store your data and retrieve it via the **Get user session data** expression.
+A parameter name will be requested to store your data and retrieve it via the **Get user session data** expression, which returns `"null"` when nothing is saved with this name.
+
+To delete data, use the **Remove session data** action for one name, or the **Clear all session data** action to delete all the saved data of the player. Clearing the data cannot be undone.
+
+![](crazy-games-session-data-events.png)
 
 !!! warning
 
@@ -170,6 +229,8 @@ Once you are invited, you can then get access to the Xsolla project dashboard an
 
 To perform transactions you must [use the Xsolla SDK as explained here](https://docs.crazygames.com/sdk/in-game-purchases/#registering-orders).
 
+Once an order is completed (its status is `done`), you can send it to the CrazyGames analytics with the **Track a Xsolla order** action, which takes the order given by Xsolla as JSON text.
+
 
 ## Debug and Testing
 
@@ -181,7 +242,7 @@ To check if an ad has encountered an error, you can directly use the condition *
 
 To help debug your game and view errors or other responses from the SDK, you can use the expression **Get last error** which returns a String.
 
-If you want to check for a specific error, the condition with the same name can be used to filter parts of your events.
+If you want to check for a specific error, use the **Last error code** expression or condition. It returns the code of the error given by CrazyGames, for example `unfilled` (no ad available), `adCooldown` (a midgame ad was requested too soon after the previous one), `adblock`, `bannerCooldown` or `userNotAuthenticated`.
 
 
 !!! tip
