@@ -108,6 +108,10 @@
     {
       "date": "2026-09-19",
       "summary": "Improved object-picking docs: documented how conditions comparing two objects filter picked instances, including the asymmetric behavior of inverted conditions (only the first object is filtered)"
+    },
+    {
+      "date": "2026-12-04",
+      "summary": "Improved Tiled Sprite docs (documented image X/Y offset scrolling, opacity, tint color, and changing the image at runtime) and fixed the wrong reference-page link in the Text Entry object docs"
     }
   ]
 }
