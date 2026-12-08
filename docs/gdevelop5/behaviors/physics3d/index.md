@@ -151,9 +151,19 @@ The **max engine speed** allows to adjust how fast a car can go.
 
 The **max engine torque** allows to climb slopes faster.
 
+Cars shift gears automatically: the **engine speed to shift up** and **engine speed to shift down** control when a higher or lower gear is used, and the **gear switch duration** sets the short time without engine power while switching.
+
 !!! tip
 
 	**Friction**, **gravity scale** and **mass override** also change how fast cars move. Make sure you have followed the steps described in the above sections first.
+
+### Tune the steering and suspension
+
+A few properties help the car feel better to drive:
+
+- **Steer return speed**: how fast the wheels return to the center when the player stops steering.
+- **Max cornering force (in g)**: reduces the steer angle as the speed increases to keep the car from spinning out. Around `2` feels like an arcade racing game, and `0` removes the limit.
+- **Suspension travel**, **suspension frequency** and **suspension damping**: control how much the wheels move up and down and how bouncy the car feels over bumps.
 
 
 ## Concepts used in Physics
