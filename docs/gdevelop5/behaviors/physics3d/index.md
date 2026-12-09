@@ -155,6 +155,20 @@ The **max engine torque** allows to climb slopes faster.
 
 	**Friction**, **gravity scale** and **mass override** also change how fast cars move. Make sure you have followed the steps described in the above sections first.
 
+### Tune the steering feel
+
+The **steer return speed** sets how fast the wheels straighten when the player releases the steering (set it to `0` to straighten them instantly).
+
+The **max cornering force** limits how sharply the car can turn as it goes faster, so it doesn't spin on the spot at high speed. A value around `2` feels like an arcade racing game, while `0` removes the limit.
+
+### Tune the suspension
+
+The **suspension travel**, **suspension frequency** and **suspension damping** control how the car reacts to bumps and lands after a jump. The suspension frequency sets its stiffness, and the damping sets how quickly it stops bouncing (a damping of `1` removes any bounce).
+
+### Setup the gearbox
+
+The car shifts gears automatically. The **engine speed to shift up** and **engine speed to shift down** control when it changes gears, and the **gear switch duration** sets how long the engine loses power during a shift.
+
 
 ## Concepts used in Physics
 

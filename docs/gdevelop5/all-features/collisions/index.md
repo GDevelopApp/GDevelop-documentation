@@ -48,6 +48,8 @@ After running the "Separate objects" action, objects are moved. _Collisions betw
 
 !!! note
 
+    The Collision condition is a **2D** check: it compares the objects on the X/Y plane and ignores their Z position. In a 3D game, two objects can collide in 2D while being at different heights, so also compare their Z positions when needed.
+
     The Collision condition uses each object's **collision mask**. By default it's a rectangle matching the object's dimensions, but you can edit it on a Sprite object to better fit the shape of your character. See [Edit Collision Masks](/gdevelop5/objects/sprite/edit-collision-mask) for details.
 
     The Collision condition can also be **inverted** (right-click the condition → "Invert condition") to check that two objects are **not** colliding. This is useful, for example, to allow placing an object only on empty ground.
