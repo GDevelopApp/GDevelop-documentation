@@ -14,6 +14,8 @@ When you click on **Resources**, a new tab is opened where you can edit and cont
 
 This tab has a **properties panel**, with options based on the type of resource selected, will be displayed on the left side of the screen. And a list of resources in the project on the right side of the screen.
 
+When a resource is selected, the properties panel also shows the **usages of this resource**: the objects and events using it, so you can see where a resource is used before editing or removing it.
+
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-205841.png)
 
 !!! tip
@@ -60,6 +62,10 @@ Images can appear blurry if they're scaled to a ratio they were not meant to be,
 This allows you to preload audio files as music/sound, making them start quickly as you don't have to wait for the audio to load. If the appropriate toggle isn't checked, the first time this audio file is played it may be distorted as it's loaded in.
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230310-181721.png)
+
+### List view and folder view
+
+At the top of the resource list, you can switch between a flat **List view** and a **Folder view**. The folder view groups resources into folders based on their file paths, which makes it easier to browse the resources of a large project.
 
 ### Keyboard navigation
 
