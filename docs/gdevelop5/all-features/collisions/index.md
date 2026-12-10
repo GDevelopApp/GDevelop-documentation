@@ -52,6 +52,8 @@ After running the "Separate objects" action, objects are moved. _Collisions betw
 
     The Collision condition can also be **inverted** (right-click the condition → "Invert condition") to check that two objects are **not** colliding. This is useful, for example, to allow placing an object only on empty ground.
 
+    This condition is labelled **Collision (2D)** because it only tests on the X/Y plane: the Z position and height of 3D objects are ignored. For 3D games, also compare the objects' Z positions, use the **Distance3D** condition, or use the collision conditions of the [Physics 3D behavior](/gdevelop5/behaviors/physics3d) (see [below](#3d-games-use-the-physics-3d-behavior)).
+
 You can find usage of these conditions and actions in the examples:
 
 !!! tip
