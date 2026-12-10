@@ -4,6 +4,8 @@ Add an outline on all objects of the layer having the effect.  **This won't work
 
 ![](outline-effect.png)
 
+Use **Thickness** and **Color of the outline** to control the appearance. For a thick outline, raise the **Padding** so the outline isn't clipped at the edges of the object.
+
 
 ## Reference
 

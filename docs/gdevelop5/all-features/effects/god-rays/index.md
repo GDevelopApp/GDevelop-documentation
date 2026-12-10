@@ -4,6 +4,8 @@ Cast rays of light from the top of the screen. **This won't work well if shown o
 
 ![](godray-effect.gif)
 
+Set the **Animation speed** above zero to make the rays shimmer over time. By default the rays are **parallel** (like distant sunlight); disable the "Parallel" option to make them radiate from a single source, whose position is set with the **Center X** and **Center Y** coordinates.
+
 
 ## Reference
 
