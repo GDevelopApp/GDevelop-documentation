@@ -99,6 +99,7 @@ List of websites where you can find sprites, music, sound effects for your games
   * [Aseprite](https://www.aseprite.org/) (Paid or [download the source and compile](https://github.com/aseprite/aseprite/blob/master/INSTALL.md) yourself)
   * [Pixatool](https://kronbits.itch.io/pixatool) (Paid)
   * [Libresprite](https://libresprite.github.io/) (Open source) (Like a free version of Aseprite)
+  * [MotifSmith Pixel Art Maker](https://motifsmith.com/pixel-art-maker) (Free) (Browser-based pixel art grid editor with mirror symmetry, dithering tools, and transparent PNG export)
 
 ## Other graphics and animation tools
 
