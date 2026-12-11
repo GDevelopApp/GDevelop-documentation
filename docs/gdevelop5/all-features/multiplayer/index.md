@@ -248,7 +248,9 @@ By default, all behaviors of an object are synchronized across the network. This
 
 Some behaviors, however, might not need to be synchronized across the network. For instance, if you have a behavior that is very specific to the current player, like a behavior that controls the camera, you might want to disable the synchronization of this behavior.
 
-To do this, you can use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
+The simplest way is to do it in the behaviors list of the object: for an object having the **Multiplayer object** behavior, each other behavior shows a network synchronization button. Click it to make the behavior **not synchronized**: when it's enabled, disabled or changed, other players are not affected. This is useful for behaviors handling the inputs of the player (like input mappers).
+
+You can also use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
 It will result in it being disabled on the other players' games, but still active on the player's game.
 
 !!! note

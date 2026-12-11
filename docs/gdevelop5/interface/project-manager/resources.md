@@ -26,6 +26,12 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 * **Toggle the properties panel visibility** with the button in the middle.
 * **Remove the selected resource** with the button on the right.
 
+Above the list, you can switch between the **List view** and the **Folder view**. The folder view shows the resources organized by the folders where their files are, which is easier to browse for projects with many nested folders.
+
+### Usages of a resource
+
+When a resource is selected, its properties panel shows where it is used: the **objects using this resource**, the **events using this resource** (in scenes, external events or extensions) and **other usages** (like the project icons, the loading screen or effects). This is useful to check if a resource can be safely removed or replaced.
+
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
 ### Editing the file path

@@ -18,7 +18,7 @@ If you need to create walls, plane grounds or other rectangular/cubic 3D objects
 When you add a 3D model object, you can configure its animations in the object properties:
 
 - Each animation has a **name** (how you reference it in events), a **source** (the animation name from the GLB file), and a **loop** setting (whether the animation repeats).
-- The first animation in the list plays automatically when the object is created.
+- The first animation in the list plays automatically when the object is created. For an instance placed in a scene, you can choose another starting animation with the **Animation** property of the instance.
 - You can switch between animations during gameplay using actions in the events sheet.
 
 ### Animation playback control

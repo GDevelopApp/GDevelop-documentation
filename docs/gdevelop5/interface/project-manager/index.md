@@ -23,4 +23,8 @@ You can fold and unfold each category by clicking on the small arrow next to eac
 
   * **5.External layouts:** Similar to external events, you can create an external layout for anything you want to use throughout your project(like UI and menu set ups), and then load them into any scene you choose. See [External Layouts](/gdevelop5/interface/scene-editor/external-layouts) to learn how to use them.
 
+### Organizing with folders
+
+Scenes, extensions, external events, external layouts and gameplay tests can be organized in folders. Use **Add a folder** in the context menu of a category (or of a folder), then drag and drop items into it (or use **Move to folder** in their context menu). This is helpful to keep large projects tidy, for example by grouping the levels of a world together.
+
 
