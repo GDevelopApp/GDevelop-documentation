@@ -73,6 +73,7 @@ This action creates a new folder at the given file path.
 == Parameters ==
 ** Directory: ** The absolute file path to the directory which should be created.
 It is advised to use the expressions for special folders (see below), to keep you game platform independent.
+Only the last folder of the path is created: the parent folders must already exist. To create nested folders, create each of them one after the other.
 
 ** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
 
@@ -126,24 +127,24 @@ It is advised to use the expressions for special folders (see below) to keep you
 
 ---
 
-####  Load a text from a JSON file
+####  Load a scene variable from a JSON file
 This action loads the JSON formatted text from a file and converts it into a scene variable structure. __synchronously__.
 == Parameters ==
 ** Scene variable: ** The name of the scene variable to which the loaded structure will be added.
 
-** Load path: ** The path on the file system where the file should be saved.
+** Load path: ** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
 ** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
 
 ---
 
-####  Load a text from a JSON file (async)
+####  Load a scene variable from a JSON file (async)
 This action loads the JSON formatted text from a file and converts it into a scene variable structure. __asynchronously__.
 == Parameters ==
 ** Scene variable: ** The name of the scene variable to which the loaded structure will be added.
 
-** Load path: ** The path on the file system where the file should be saved.
+** Load path: ** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
 ** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
@@ -160,6 +161,8 @@ It is advised to use the expressions for special folders (see below) to keep you
 
 ** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
 
+** Normalize the file content: ** When enabled (recommended), Windows line endings ("CRLF") are replaced by a single new line character, so that the text is the same whatever the operating system that wrote the file.
+
 ---
 
 ####  Load a text from a file (async)
@@ -171,6 +174,8 @@ This action loads the text from a file into the given scene variable. __asynchro
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
 ** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
+
+** Normalize the file content: ** Same as for the synchronous version of this action.
 
 ---
 
@@ -184,13 +189,22 @@ It is advised to use the expressions for special folders (see below) to keep you
 
 ---
 
-####  Delete a file
+####  Delete a file (async)
 This action deletes the file at the given file path __asynchronously__.
 == Parameters ==
 ** File path: ** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
 ** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
+
+---
+
+####  Read a directory
+This action lists the content of a folder: the names of all the files and sub-folders it contains are stored in an array variable. Only the names are stored (for example `save1.json`), not the full paths. This is useful to show a list of save files or of custom levels the player has put in a folder.
+
+The action is asynchronous: the events after it are run once the folder has been read. If the folder can't be read (for example, because it does not exist), the variable is set to the text `"error"` instead of an array.
+
+Use a [For each child variable](/gdevelop5/events/foreach-child-variable) event to go through the names, and the expressions to extract the file extension (see below) to keep only some kinds of files.
 
 ## Expressions
 These expressions return the path to special folders on the users' operating system. If you use these expressions for loading and saving files it will be guaranteed to work on all supported operating systems. (Currently Windows, Linux, and macOS)
@@ -202,8 +216,8 @@ This expression returns the operating system independent path to the _Desktop_ f
 ####  Documents folder
 This expression returns the operating system independent path to the _Documents_ folder of the user that runs your game.
 This is the standard folder for storing documents.
-####  This games executable folder
-This expression returns the operating system independent path to the folder where your game is being executed from.
+####  Game executable folder and file
+These expressions return the path to the folder where your game is being executed from, and the path to the game executable file itself.
 ####  Pictures folder
 This expression returns the operating system independent path to the _Pictures_ folder of the user that runs your game.
 This is the standard folder for storing images.
@@ -216,6 +230,15 @@ This folder is used for storing application settings.
 ####  Path delimiter
 This expression returns the operating system independent path delimiter character. ("\" on Windows and "/" on Linux and macOS).
 Use this expression to build cross-platform file paths that can be accessed on all supported operating systems.
+####  User home folder
+This expression returns the path to the home folder of the user that runs your game.
+
+### Working with paths
+These expressions extract a part of a given path:
+
+- **Directory name**: the path without the file name at the end. For example, `/home/player/saves/save1.json` gives `/home/player/saves`.
+- **File name**: the file name with its extension. For example, `save1.json`.
+- **Extension**: the extension of the file, including the period. For example, `.json`.
 
 ## Example
 In order to save a screenshot to the _Pictures_ directory you could write:
