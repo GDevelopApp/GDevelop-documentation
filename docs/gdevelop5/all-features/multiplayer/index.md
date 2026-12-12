@@ -235,6 +235,8 @@ Typically, you will want to avoid using the behavior **Multiplayer object** on t
     All this information is sent automatically by GDevelop, so you don't need to worry about it.
     It's still useful to understand this because this shows that the more complex an object is, the most it will consume bandwidth and network resources.
 
+    Some behaviors should not be synchronized, like behaviors reacting to the inputs of the player (keyboard, mouse or touch "mappers"). In the behaviors list of a synchronized object, click on the network icon next to a behavior to stop synchronizing it: enabling, disabling or changing it won't affect other players. When creating a custom behavior, you can also uncheck **Synchronized over the network by default** in its properties.
+
 When an object is destroyed, the behavior will also ensure it's deleted on other player games.
 
 In most cases, you just need to add the behavior **Multiplayer object** to the objects you want to synchronize, define who is in charge of this object, and GDevelop will take care of the rest.
