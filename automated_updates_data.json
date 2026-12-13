@@ -108,6 +108,10 @@
     {
       "date": "2026-09-19",
       "summary": "Improved object-picking docs: documented how conditions comparing two objects filter picked instances, including the asymmetric behavior of inverted conditions (only the first object is filtered)"
+    },
+    {
+      "date": "2026-12-13",
+      "summary": "Improved screenshot docs: desktop-only platform warning, auto .png extension, overwrite/unique file names, async save errors, and fixed outdated expression syntax in example"
     }
   ]
 }
