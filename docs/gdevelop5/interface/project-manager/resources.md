@@ -16,6 +16,10 @@ This tab has a **properties panel**, with options based on the type of resource 
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-205841.png)
 
+Above the list, you can switch between a **List view** and a **Folder view**. The folder view shows the resources organized by the folders where their files are located in the project.
+
+When a resource is selected, its properties also show **where it's used** in the project (objects, events, project icons, loading screen...), which is useful to check that a resource can be safely removed or replaced.
+
 !!! tip
 
     The changes you might have made (Ex: added a new object to the project, added new animations, etc... ) might not instantly apply to the resources tab if you have it opened. Close and reopen the tab to see the changes
