@@ -54,7 +54,7 @@ To ensure your game performs well during a Boost, focus on these key areas:
 
 !!! tip 
     
-    Sessions are counted a few seconds after the loading screen finishes. This means the “bounce rate” (players leaving without playing) can be tracked accurately, without being impacted by people immediately leaving the page. Ensure your game hooks players immediately!
+    A session is counted even if the player leaves before the loading finishes. Players lost to a slow loading are part of your “bounce rate” (players leaving without playing): keep your game light and make sure it hooks players immediately!
 
 ### 2. Focus on Fun and Accessibility
 
@@ -84,4 +84,10 @@ Learn more about [GDevelop Credits here](/gdevelop5/interface/profile/credits).
 
 ## Available Packages
 
-![Marketing Campaigns](/gdevelop5/interface/games-dashboard/marketing/marketing-campaigns.png)
+Three Boosts are available:
+
+* **gd.games Boost:** your game is promoted on the gd.games homepage for a few days.
+* **Super Boost:** your game is promoted everywhere on gd.games, and ads are run until it reaches a guaranteed number of new players.
+* **Mega Boost:** the same as the Super Boost, with a larger guaranteed number of new players.
+
+The current number of guaranteed players and the price of each Boost are displayed in GDevelop when you click on "Get more players".
