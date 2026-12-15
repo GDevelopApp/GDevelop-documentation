@@ -28,6 +28,12 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
+The resources list can be displayed as a flat list or as a **folder view**, following the folders where the resource files are stored in the project. Use the buttons above the list to switch between the two.
+
+### Finding where a resource is used
+
+The properties panel of a selected resource shows its **usages**: the objects, events and other parts of the project (project icons, loading screen, layer effects...) using it. This is useful to check that a resource can be safely removed or replaced.
+
 ### Editing the file path
 
 **File path** is the location where the resource is located on your computer.
