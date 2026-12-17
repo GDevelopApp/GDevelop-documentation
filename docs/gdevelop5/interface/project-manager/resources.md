@@ -61,6 +61,14 @@ This allows you to preload audio files as music/sound, making them start quickly
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230310-181721.png)
 
+### Folder view
+
+The resources list can be switched between a **list view** and a **folder view**. The folder view organizes the resources following the folders where their files are stored in the project, which is useful to find resources in large projects.
+
+### Seeing where a resource is used
+
+When a resource is selected, its properties show where it's used in the project: the **objects using this resource**, the **events using this resource** and other usages (like the project icons or the loading screen). This is useful to check that a resource can be safely removed, or to find which objects must be updated when replacing an image.
+
 ### Keyboard navigation
 
 When the resource list is focused, you can use the **arrow keys** (Up/Down) to move between resources. Pressing the **Delete** key removes the selected resource, and pressing the **Rename** shortcut (F2 by default) starts renaming it. After a resource is deleted, the next resource in the list is automatically selected so you can continue working without reaching for the mouse.
