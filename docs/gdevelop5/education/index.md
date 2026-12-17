@@ -13,7 +13,7 @@ You can read more about [all the benefits that GDevelop and game creation can br
 
 The GDevelop for Education plan gives access to **a curriculum designed by the GDevelop team and by teachers**. It includes multiple ready-to-teach lessons that cover game development theory and step-by-step practical lessons to create full games.
 
-Once you've purchased the GDevelop for Education plan, these curriculum and extra educational resources are accessible from the Teach tab, visible for teachers.
+Once you've purchased the GDevelop for Education plan, this curriculum and the extra educational resources are accessible from the Teach tab: click "See all" under "Content for Teachers".
 
 !!! tip
 
@@ -48,22 +48,22 @@ GDevelop is available both as a web application ([editor.gdevelop.io](https://ed
 
 ## Teacher accounts: managing students and their work
 
-Besides teaching resources, teacher accounts gain access to the Teach tab on GDevelop's homepage.
+Besides teaching resources, teacher accounts can manage their students from the Teach tab on GDevelop's homepage. This tab is available on the web and desktop apps, but not on the mobile apps.
 
-In this tab, they can view all the student accounts linked to the plan. The student accounts can be sorted into Rooms for a better organization between teachers:
+In this tab, they can view all the student accounts linked to the plan. New students appear in the Lobby, and can be dragged and dropped into Rooms for a better organization between teachers:
 
 ![The Teach Tab to handle students](./classroom-tab.png)
 
-A teacher has access to the projects made by each student. They can open them in a read-only mode. This is useful for:
+A teacher has access to the projects made by each student, by clicking "See projects". They can open them in a read-only mode. This is useful for:
 
 - Checking or marking the work done on the projects;
 - Preview the game to ensure the game itself works as intended.
 
 ## Student accounts: optimized for learning
 
-Student accounts are fully anonymized accounts which can be administrated by teachers. The credentials for those accounts (disposable email address + password) are accessible to teachers from the "Manage Seats" page, available through the Teach tab:
+Student accounts are fully anonymized accounts which can be administrated by teachers. The credentials for those accounts (disposable email address + password) are accessible to teachers from the "Manage seats" page, available through the Teach tab:
 
-![The "Manage Seats" page for education](./manage-edu-seats.png)
+![The "Manage seats" page for education](./manage-edu-seats.png)
 
 !!! tip
 
@@ -83,7 +83,7 @@ Student accounts have a **distraction-free view** that students cannot deactivat
 
 [GDevelop AI](/gdevelop5/interface/ai/) is **disabled by default** for student accounts: students don't see the "Ask AI" button and can't send requests to the AI.
 
-Teachers can choose to enable it for all the students of the plan. To do so, open the Teach tab, click the settings icon next to the "Manage seats" button, and activate "Allow students to use GDevelop's AI" in the "Advanced student options" dialog. The setting applies to every student account of the plan and can be turned back off at any time.
+Teachers can choose to enable it for all the students of the plan. To do so, open the Teach tab and activate "Enable AI for students", next to the "Manage seats" button. The setting applies to every student account of the plan and can be turned back off at any time.
 
 ### Access to examples and starters
 
@@ -103,47 +103,49 @@ Student accounts have access to the version history feature for cloud projects: 
 
 ## Manage seats
 
-From the "Manage Seats" page, it is possible to administrate your plan and student accounts.
+From the "Manage seats" page, it is possible to administrate your plan and student accounts.
 
-### Set or change a student full name
+### Set or change a student name
 
 By default, a student account is fully anonymous (the email and passwords are auto-generated).
-If you have a lot of students, you can set for each account a full name (for example, the first and/or last name of a student).
+If you have a lot of students, you can set for each account a full name (for example, the first and/or last name of a student) and a username.
 
-Click on the "Edit" icon next to the student account username to change it. It will then be displayed next to the username.
+Click on the "Edit" icon next to the student account to change them. They will then be displayed next to the email address of the account.
 
 ### Change account password
 
 Students don't have the possibility to change the password of their accounts.
-But teacher accounts can do it. The password is then safely stored in our database so that you can easily retrieve it.
+But teacher accounts can do it, by clicking on the key icon next to the password. The password is safely stored in our database so that you can easily retrieve it.
+
+This does not apply to [invited students](#add-archive-and-restore-student-accounts), who keep managing their own password.
 
 ![Zoom on the "Change password" feature](./change-password.png)
 
 ### Add teacher accounts
 
 You can have multiple accounts having the teacher role in your plan.
-To do so, click the "Add teacher" button and enter the email address of the other teacher GDevelop account.
+To do so, click the "Invite teacher" button and enter the email address of the other teacher GDevelop account.
 
-Note that teachers must already have signed up with GDevelop before you can add them to your account. We encourage every teacher to sign up with their work/education email.
+Note that teachers must already have signed up with GDevelop before you can add them to your account, and must not have an active GDevelop subscription. We encourage every teacher to sign up with their work/education email.
 
-![Zoom on the "Add teacher" feature](./add-teacher.png)
+![Zoom on the "Invite teacher" feature](./add-teacher.png)
 
 Teacher accounts have the same rights as the main account but cannot unsubscribe from the education plan.
 
 ### Add, archive and restore student accounts
 
-Once you've purchased GDevelop for Education, head to the Teach tab and click on "Manage Seats" to start adding accounts for your students.
+Once you've purchased GDevelop for Education, head to the Teach tab and click on "Manage seats" to start adding accounts for your students.
 
 There are two ways to add student accounts:
 
-- **Create new accounts**: Batch-create anonymous student accounts with auto-generated credentials. This is the simplest option for most classrooms.
+- **Create new accounts** ("Create students"): Batch-create anonymous student accounts with auto-generated credentials. This is the simplest option for most classrooms.
 
-    ![Zoom on the "Add students batch" feature](./add-multiple-students.png)
+    ![The "Create students" dialog](./add-multiple-students.png)
 
-- **Invite existing accounts**: Send an invitation to students who already have a GDevelop account. This is particularly useful when your institution uses SSO (Single Sign-On) or when students already have personal GDevelop accounts. Students receive a notification and must accept the invitation to join the plan.
+- **Invite existing accounts** ("Invite students"): Send an invitation to students who already have a GDevelop account. This is particularly useful when your institution uses SSO (Single Sign-On) or when students already have personal GDevelop accounts. Students receive a notification and must accept the invitation to join the plan. They must not have an active GDevelop subscription.
 
-It is then possible to manage the student accounts by archiving and restoring accounts.
-You can also export account credentials in a CSV file (that can be opened using any spreadsheet app).
+It is then possible to manage the accounts you created by archiving and restoring them. Invited accounts can't be archived: they are removed from the plan instead.
+You can also copy the account credentials in CSV format, to paste them in a text file or a spreadsheet app.
 
 ![Zoom on the "Manage students" features](./manage-students.png)
 
@@ -173,7 +175,7 @@ Here is the recommended workflow for managing student accounts:
 
 !!! tip
 
-    It is possible to reactivate an archived student account at any time (for example, if a student rejoins your class).
+    It is possible to restore an archived student account at any time, as long as you have a seat available (for example, if a student rejoins your class).
 
 ## Cancel your subscription
 
