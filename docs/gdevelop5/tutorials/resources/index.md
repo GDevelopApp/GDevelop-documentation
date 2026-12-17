@@ -103,6 +103,7 @@ List of websites where you can find sprites, music, sound effects for your games
 ## Other graphics and animation tools
 
   * [Sprite Sheet Splitter](https://github.com/Entr0py404/Sprite-Sheet-Splitter) (Sprite Sheet Splitter)
+  * [SpriteAI Sprite Sheet Slicer](https://spriteai.io/sprite-sheet-slicer) (Free browser tool for cutting a padded grid or an existing atlas into individual PNG frames that can be imported as Sprite animation images)
   * [SpriteCutter](http://spritecutter.sourceforge.net/) (Spritesheet cutter)
   * [TinyWOW](https://tinywow.com/) (Edit image, audio, pdf files...)
   * [TexturePacker](https://www.codeandweb.com/texturepacker) (Pack individual images in to spritesheet)
