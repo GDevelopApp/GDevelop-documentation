@@ -136,6 +136,8 @@ Instead of showing the full lobbies UI, you can use **Quick join** to instantly 
 Use the condition **Is searching for a lobby to join** to know if the quick join is still in progress, and **Quick join failed to join a lobby** to detect failure (for example to show an error message or open the full lobby screen instead).
 The expression **Quick join failure reason** returns `'FULL'` when all lobbies are full, `'NOT_ENOUGH_PLAYERS'` when the lobby requires more players to start, or `'UNKNOWN'` for other errors.
 
+While a join is still in progress (quick join or join with a lobby ID), you can use the action **Cancel lobby join** to stop it, for example when the player presses a "Cancel" button. The player leaves the lobby being joined and the loader is hidden, so they can try again. If a player joining a game in progress can't connect to the host after a few seconds, the join is also abandoned and is reported as a quick join failure.
+
 ### Letting players join a game in progress
 
 By default, a lobby allows players to join a game in progress. If your game shouldn't support this, you can disable this feature in the lobbies configuration.
@@ -248,7 +250,9 @@ By default, all behaviors of an object are synchronized across the network. This
 
 Some behaviors, however, might not need to be synchronized across the network. For instance, if you have a behavior that is very specific to the current player, like a behavior that controls the camera, you might want to disable the synchronization of this behavior.
 
-To do this, you can use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
+The simplest way is to click on the network icon shown next to each behavior in the behaviors list of an object having the **Multiplayer object** behavior. When a behavior is not synchronized, enabling, disabling or changing it doesn't affect the other players. This is useful for behaviors handling the player inputs (keyboard, mouse or touch "mappers"). When creating your own behavior in an extension, you can also choose if it is **synchronized over the network by default**.
+
+You can also do this with events: use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
 It will result in it being disabled on the other players' games, but still active on the player's game.
 
 !!! note
