@@ -28,6 +28,14 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
+### List view and folder view
+
+Above the list of resources, you can switch between a **list view** and a **folder view**. The folder view shows the resources organized like the folders of your project, which is handy for large projects. Right-click on a folder to expand or collapse its sub folders, open it on your computer or copy its path.
+
+### Where is a resource used?
+
+When a resource is selected, its properties panel shows where it's used in the project: the objects using it (and in which scene or custom object), the events referring to it, the project icons, the loading screen, layer effects... This is useful to know if a resource can be safely removed or replaced.
+
 ### Editing the file path
 
 **File path** is the location where the resource is located on your computer.
