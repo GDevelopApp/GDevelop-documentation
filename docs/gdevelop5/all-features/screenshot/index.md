@@ -13,13 +13,21 @@ Note: As of GDevelop 5.0.0-beta92 the screenshot action is no longer an extensio
 
 Use this action to save a screenshot of everything which is currently drawn on the game window into a *png* file.
 
+!!! warning
+
+    This action only works when the game runs as a desktop app (Windows, macOS, Linux), including previews launched from the desktop version of GDevelop. In web games and mobile apps, the action does nothing.
+
 ##### Parameters:
 
 **Save path**: The file path where the screenshot should be saved.
 
-The save path needs to be an absolute path on the file system (Like "C:\MyFolder\MyScreenshot.png" on Windows)'
+The save path needs to be an absolute path on the file system (Like "C:\MyFolder\MyScreenshot.png" on Windows).
 
-Relative paths are not supported.
+Relative paths are not supported. If the path doesn't contain `.png`, the extension is automatically added at the end of the file name. The folder must already exist: the screenshot won't be saved otherwise.
+
+!!! tip
+
+    Saving to the same path again overwrites the previous screenshot. To keep several screenshots, add something unique to the file name, like the current time: `"screenshot_" + ToString(Time("timestamp")) + ".png"`.
 
 !!! note
 
