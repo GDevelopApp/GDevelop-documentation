@@ -133,6 +133,8 @@ Instead of showing the full lobbies UI, you can use **Quick join** to instantly 
 - The action **Join the next available lobby** will search for an open lobby and join it automatically. You can optionally show a loading indicator and fall back to the full lobbies window if no lobby is available.
 - The action **Join a specific lobby by its ID** lets you send a player directly to a known lobby (for invite links or friend sessions). Use the **Current lobby ID** expression to obtain the lobby ID from the host and share it with others.
 
+If the player wants to stop waiting (for example with a "Cancel" button), use the action **Cancel lobby join** to leave the lobby being joined and hide the loader, so that they can try again.
+
 Use the condition **Is searching for a lobby to join** to know if the quick join is still in progress, and **Quick join failed to join a lobby** to detect failure (for example to show an error message or open the full lobby screen instead).
 The expression **Quick join failure reason** returns `'FULL'` when all lobbies are full, `'NOT_ENOUGH_PLAYERS'` when the lobby requires more players to start, or `'UNKNOWN'` for other errors.
 
@@ -248,7 +250,9 @@ By default, all behaviors of an object are synchronized across the network. This
 
 Some behaviors, however, might not need to be synchronized across the network. For instance, if you have a behavior that is very specific to the current player, like a behavior that controls the camera, you might want to disable the synchronization of this behavior.
 
-To do this, you can use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
+The simplest way is to do this in the behaviors list of the object: on an object having the **Multiplayer object** behavior, each behavior has a button to choose if it's synchronized with other players. When a behavior is not synchronized, enabling, disabling or changing it doesn't affect other players. This is useful for behaviors handling the player inputs (like input mappers).
+
+You can also do this during the game: use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
 It will result in it being disabled on the other players' games, but still active on the player's game.
 
 !!! note
@@ -358,6 +362,8 @@ If a player is disconnected or close the game, other players will be notified (t
 
 If the host quits the game, the lobby game will be ended for all players.
 Note that each player's scene will keep running unless you use the condition to check for lobby game ending (usually, to redirect to a menu or back to the lobbies).
+
+A player whose connection is briefly interrupted is kept in the game, so that they can continue playing once it's back. Players connected through a relay server who stay inactive (without any input) for too long are disconnected, after a warning is displayed. If players can stay a long time without playing (for example in turn-based games), increase this duration with the action **Inactivity duration before disconnection**.
 
 ### Adjusting the synchronization rate
 

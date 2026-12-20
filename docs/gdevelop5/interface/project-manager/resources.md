@@ -28,6 +28,10 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
+You can also switch the list to a **folder view**, to browse the resources following the folders where their files are stored in the project.
+
+When a resource is selected, its properties also show **where it's used** in the project (objects, scenes...). This is useful to check if a resource can be safely removed or replaced.
+
 ### Editing the file path
 
 **File path** is the location where the resource is located on your computer.
