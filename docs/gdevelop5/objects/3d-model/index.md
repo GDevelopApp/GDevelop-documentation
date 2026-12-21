@@ -18,7 +18,7 @@ If you need to create walls, plane grounds or other rectangular/cubic 3D objects
 When you add a 3D model object, you can configure its animations in the object properties:
 
 - Each animation has a **name** (how you reference it in events), a **source** (the animation name from the GLB file), and a **loop** setting (whether the animation repeats).
-- The first animation in the list plays automatically when the object is created.
+- The first animation in the list plays automatically when the object is created. You can choose a different starting animation for each instance placed in the scene, in the instance properties.
 - You can switch between animations during gameplay using actions in the events sheet.
 
 ### Animation playback control
@@ -52,6 +52,12 @@ The model can be set up to react to lighting in different ways through the **Mat
 - **Basic**: No lighting or shadows are applied. The model uses its base colors without any lighting calculations. Use this for stylized looks or UI elements.
 - **Standard without metalness**: Lighting is enabled, but metalness properties are removed from the material. This often produces better-looking results for most game assets and is the recommended default.
 - **Keep original**: Preserves the original material properties from the GLB file, including metalness and roughness values. Use this if your 3D model was carefully authored with specific material properties.
+
+## Tint and opacity
+
+A 3D model can be tinted: its colors are multiplied by the tint color. A default tint can be set in the object properties, and changed during the game with an action. This is useful for a hit flash (red), team colors or highlighting a selected unit. White gives back the original colors.
+
+3D models also have an opacity, that can be set for each instance in the scene editor or changed with actions (for example to fade out a defeated enemy or to show a ghost). The model is faded with a dithering effect: it stays drawn like an opaque object, which avoids display issues when transparent objects overlap. A fully transparent model doesn't cast shadows anymore.
 
 ## Shadows
 
