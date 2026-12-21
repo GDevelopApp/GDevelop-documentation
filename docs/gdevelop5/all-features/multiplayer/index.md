@@ -136,6 +136,8 @@ Instead of showing the full lobbies UI, you can use **Quick join** to instantly 
 Use the condition **Is searching for a lobby to join** to know if the quick join is still in progress, and **Quick join failed to join a lobby** to detect failure (for example to show an error message or open the full lobby screen instead).
 The expression **Quick join failure reason** returns `'FULL'` when all lobbies are full, `'NOT_ENOUGH_PLAYERS'` when the lobby requires more players to start, or `'UNKNOWN'` for other errors.
 
+To let players give up while a quick join (or a join by lobby ID) is still in progress, for example with a "Cancel" button, use the action **Cancel lobby join**. The player leaves the lobby being joined and can try again.
+
 ### Letting players join a game in progress
 
 By default, a lobby allows players to join a game in progress. If your game shouldn't support this, you can disable this feature in the lobbies configuration.
@@ -251,6 +253,8 @@ Some behaviors, however, might not need to be synchronized across the network. F
 To do this, you can use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
 It will result in it being disabled on the other players' games, but still active on the player's game.
 
+You can also choose which behaviors are synchronized directly in the editor: in the behaviors list of an object having the **Multiplayer object** behavior, click the network icon next to a behavior to toggle its synchronization. When a behavior is not synchronized, enabling, disabling or changing it doesn't affect other players. This is useful for behaviors handling the player inputs (some behaviors, like input mappers, are not synchronized by default).
+
 !!! note
 
     A good example of this is the behavior **SmoothCamera**. If you have a camera that follows the player, you might want to disable the synchronization of this behavior, so that each player has their own camera following their own character.
@@ -355,6 +359,10 @@ Yes: first, add the multiplayer behavior to the objects that will be generated. 
 ### What if a player leaves during a game? What if the host player does this?
 
 If a player is disconnected or close the game, other players will be notified (there is a condition to check this in the events). You can choose to interrupt the game or continue. You can notably choose in the Multiplayer Object behavior properties what happens with the objects of the player.
+
+Players having a short network interruption are kept in the game for a few moments, so that they can continue playing once reconnected.
+
+Players connected through a relay server who don't make any input for a while are disconnected (a warning is displayed before). If players can stay a long time without playing, for example in a turn-based game, increase this duration with the action **Inactivity duration before disconnection**.
 
 If the host quits the game, the lobby game will be ended for all players.
 Note that each player's scene will keep running unless you use the condition to check for lobby game ending (usually, to redirect to a menu or back to the lobbies).
