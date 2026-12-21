@@ -13,13 +13,17 @@ Note: As of GDevelop 5.0.0-beta92 the screenshot action is no longer an extensio
 
 Use this action to save a screenshot of everything which is currently drawn on the game window into a *png* file.
 
+!!! warning
+
+    This action only works when the game runs on Windows, macOS or Linux (in a preview or in a desktop export), as it needs access to the file system. It does nothing in web browsers or on mobile devices.
+
 ##### Parameters:
 
 **Save path**: The file path where the screenshot should be saved.
 
-The save path needs to be an absolute path on the file system (Like "C:\MyFolder\MyScreenshot.png" on Windows)'
+The save path needs to be an absolute path on the file system (Like "C:\MyFolder\MyScreenshot.png" on Windows).
 
-Relative paths are not supported.
+Relative paths are not supported. If the path doesn't end with `.png`, the extension is automatically added to the file name. An existing file at the same path is overwritten, so add a unique part to the file name (for example, the current time) if you want to keep several screenshots.
 
 !!! note
 
@@ -29,7 +33,9 @@ Relative paths are not supported.
 
 This path:
 
-``` <FileSystem::PicturesPath>() + <FileSystem::PathDelimiter>() + "my_screenshot.png" ```
+```
+FileSystem::PicturesPath() + FileSystem::PathDelimiter() + "my_screenshot.png"
+```
 
 This will save the screenshot to the *Pictures* folder on Windows, Linux and MacOS.
 
