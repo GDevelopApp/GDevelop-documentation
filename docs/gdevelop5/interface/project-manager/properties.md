@@ -18,6 +18,7 @@ It is in these properties, you can find:
 * **Publisher name:** The name that will be used when packaging and submitting your application to stores.
 * **Game resolution width:** The width of the game area and default window width.
 * **Game resolution height:** The height of the game area and default window height.
+* **Start in fullscreen on desktop:** When checked, the game starts in fullscreen when exported as a [Windows/macOS/Linux app](/gdevelop5/publishing/windows-macos-linux).
 * **Game resolution resize mode:** Adjusting the rendering area to the game window to fit the size of the screen it's in. You can choose to adjust the game's width or height, or to not change the game's rendering area.(in which case, the game will run with black margins)
 * **Minimum FPS:** By default, 20 is the minimum number of frames per second. If the game doesn't run over this framerate (because of lag, or the device/computer is not powerful enough), the game will be slowed down.
 * **Maximum FPS:** By default, 60 is the maximum number of frames per second. If this value is set to 0, the game will run at the highest framerate the device/computer it's running on can handle.
