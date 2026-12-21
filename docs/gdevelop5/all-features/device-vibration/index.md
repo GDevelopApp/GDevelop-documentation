@@ -21,6 +21,8 @@ Native mobile apps:
 
     The **[gamepad](/gdevelop5/all-features/gamepad)** extension can be used to control vibration on game controllers.
 
+On devices or browsers that don't support vibration, these actions simply do nothing, so you can use them without having to check the platform first.
+
 ### Actions
 
 #### Vibrate
@@ -37,9 +39,11 @@ This action vibrates the device in a pattern. Every first value represents the t
 
     One second of vibration, followed by half a second of silence and then one more second of vibration.
 
+The pattern must only contain whole numbers separated by commas, without any spaces or other characters (`"1000, 500"` won't work). If the pattern is not valid, the action is ignored and the device won't vibrate.
+
 #### Stop vibration
 
-This action stops the vibration after the current pattern interval.
+This action immediately stops any ongoing vibration, including the rest of a pattern that is being played.
 
 ![](/gdevelop5/all-features/devicevibrationevents.png)
 
