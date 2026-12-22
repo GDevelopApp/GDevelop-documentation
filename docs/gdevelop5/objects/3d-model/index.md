@@ -18,7 +18,7 @@ If you need to create walls, plane grounds or other rectangular/cubic 3D objects
 When you add a 3D model object, you can configure its animations in the object properties:
 
 - Each animation has a **name** (how you reference it in events), a **source** (the animation name from the GLB file), and a **loop** setting (whether the animation repeats).
-- The first animation in the list plays automatically when the object is created.
+- The first animation in the list plays automatically when the object is created. You can choose another animation for each instance placed in the scene, from the instance properties panel.
 - You can switch between animations during gameplay using actions in the events sheet.
 
 ### Animation playback control
@@ -52,6 +52,16 @@ The model can be set up to react to lighting in different ways through the **Mat
 - **Basic**: No lighting or shadows are applied. The model uses its base colors without any lighting calculations. Use this for stylized looks or UI elements.
 - **Standard without metalness**: Lighting is enabled, but metalness properties are removed from the material. This often produces better-looking results for most game assets and is the recommended default.
 - **Keep original**: Preserves the original material properties from the GLB file, including metalness and roughness values. Use this if your 3D model was carefully authored with specific material properties.
+
+## Tint and opacity
+
+The **tint** multiplies the colors of the model by another color. Set it in the object properties to make variants of the same model, like team colors, or change it during the game with the **Tint color** action, for example to make an enemy flash in red when it's hit or to highlight a selected object. A white tint gives back the original colors.
+
+Change the **opacity** to fade a model in or out, for example to make a defeated enemy disappear or to show a ghost. The model is faded with a dithering effect (a fine pattern of visible and hidden pixels), which avoids the display issues that overlapping transparent 3D objects usually have.
+
+!!! note
+
+    The shadow of a model is not faded with it: it only disappears when the opacity reaches 0.
 
 ## Shadows
 

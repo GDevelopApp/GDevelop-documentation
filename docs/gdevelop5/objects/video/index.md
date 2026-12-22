@@ -68,6 +68,10 @@ Opacity is the measure of the transparency of a video. If the `Opacity` conditio
 
 We can set the opacity of a video using the `Set opacity` action. For maximum, you can set it to 255 while for fully transparent, you can set it to 0.
 
+## Size of the video
+
+The size of a video can be changed during the game with the same actions as other resizable objects. For example, you can enlarge a small video to fill the screen when the player clicks on it.
+
 ## Playback speed of the video
 
 The playback speed of the video is the ratio of the current speed of the video to the original speed of the video. If the `Playback speed` condition returns a value greater than 1, the video is playing at a rate faster than than the original video. If the condition returns a value less than 1, it is playing at a rate slower than the original video. The default value for playback speed is 1.

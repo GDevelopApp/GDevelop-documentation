@@ -45,6 +45,10 @@ Then start your agent (or reload its MCP servers). Ask it something like *"What'
 
     Writing events, and finding assets or extensions, use the GDevelop online services: stay **logged in** to your GDevelop account in the editor. The agent's own AI usage is billed by the provider of the agent (Anthropic, OpenAI, Google...), not by GDevelop.
 
+## Delegating work to GDevelop AI
+
+Your agent can also send a request to [GDevelop AI](/gdevelop5/interface/ai/) and wait for the result, as if you typed it in the **Ask AI** editor. For example: *"Ask GDevelop AI to create a platformer game, then run gameplay tests on it"*. Unlike the other tools, this uses the **AI usage of your GDevelop account**, so ask for it explicitly when you want it.
+
 ## Good practices
 
 The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to any agent: be specific, plan before building, and check what the agent does. Also:

@@ -136,6 +136,8 @@ Instead of showing the full lobbies UI, you can use **Quick join** to instantly 
 Use the condition **Is searching for a lobby to join** to know if the quick join is still in progress, and **Quick join failed to join a lobby** to detect failure (for example to show an error message or open the full lobby screen instead).
 The expression **Quick join failure reason** returns `'FULL'` when all lobbies are full, `'NOT_ENOUGH_PLAYERS'` when the lobby requires more players to start, or `'UNKNOWN'` for other errors.
 
+To let players give up while they are waiting, add a "Cancel" button using the action **Cancel lobby join**. It leaves the lobby being joined and hides the loader, so the player can go back to your menu or try again.
+
 ### Letting players join a game in progress
 
 By default, a lobby allows players to join a game in progress. If your game shouldn't support this, you can disable this feature in the lobbies configuration.
@@ -248,8 +250,9 @@ By default, all behaviors of an object are synchronized across the network. This
 
 Some behaviors, however, might not need to be synchronized across the network. For instance, if you have a behavior that is very specific to the current player, like a behavior that controls the camera, you might want to disable the synchronization of this behavior.
 
-To do this, you can use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
-It will result in it being disabled on the other players' games, but still active on the player's game.
+To do this, click on the synchronization icon shown next to the name of the behavior, in the behaviors of the object (the object must have the **Multiplayer object** behavior). The behavior can then be enabled, disabled or changed on the game of one player without affecting the others: this is also useful for behaviors handling the inputs of the player. In your events, disable the behavior on the games of the players who don't own the object.
+
+If you need to change this during the game, use the action **Disable behavior synchronization** on the game of the player who owns the object.
 
 !!! note
 
@@ -359,9 +362,15 @@ If a player is disconnected or close the game, other players will be notified (t
 If the host quits the game, the lobby game will be ended for all players.
 Note that each player's scene will keep running unless you use the condition to check for lobby game ending (usually, to redirect to a menu or back to the lobbies).
 
+### What if a player has a bad connection or stops playing?
+
+After a short network interruption (a few seconds), the player stays in the game and receives the latest state of the game when their connection is back.
+
+Players who can't connect directly to each other are connected through a relay server. In this case, a player who doesn't touch any control for several minutes is disconnected from the lobby game, after a warning is displayed. If players can stay a long time without playing in your game, for example in a turn-based game, use the action **Inactivity duration before disconnection** to give them more time.
+
 ### Adjusting the synchronization rate
 
-By default, synchronized objects send updates **30 times per second**. You can adjust this with the **Objects synchronization rate** action (accepts values from 1 to 60). Lowering the rate reduces bandwidth usage at the cost of less smooth replication; raising it improves smoothness but increases traffic. In most cases the default of 30 is a good balance.
+By default, synchronized objects send updates **30 times per second**. You can adjust this with the **Objects synchronization rate** action (accepts values from 1 to 60). Lowering the rate reduces bandwidth usage at the cost of less smooth replication; raising it improves smoothness but increases traffic. In most cases the default of 30 is a good balance. Players connected through a relay server can receive fewer updates than this rate.
 
 ### Known missing features or limitations
 

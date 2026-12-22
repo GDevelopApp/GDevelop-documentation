@@ -70,9 +70,9 @@ or in 3D (using the [3d raycast](/gdevelop5/extensions/raycaster3d) extension):
 
 ## Avoid frame skipping when obstacles change
 
-When obstacles are moved, created or deleted, or when their behavior is deactivated or activated again, the navigation mesh is rebuilt on the next frame. This can take more than 1/60 of a second, which leads to frame skipping.
+When obstacles are moved, created or deleted, or when their behavior is deactivated or activated again, only the parts of the navigation mesh around them are rebuilt, over several frames. Characters keep following their paths in the meantime, so obstacles like doors or moving platforms can be used without freezing the game.
 
-You can reduce this side effect by:
+If your game still skips frames, for example in large levels where many obstacles change at the same time, you can reduce the work needed by:
 
 - Making **Cell size** and **Cell depth** bigger in the scene properties.
 - Setting a **Simplified 3D model** for obstacles that use a **Mesh** shape. The simplified model should have as few polygons as possible. For instance, a ramp often only needs 5 faces.
