@@ -35,8 +35,9 @@ Terrains are made for big worlds: the parts out of the screen are not drawn, and
 - Use a terrain resolution that fits the size of the world (see above).
 - Grass: put it only where the player can see it closely, lower its **fade distance** and its **density**. See [Grass](grass.md#performance).
 - Scattered models: lower the **draw distance** of small plants and rocks, and disable the shadows of small things. See [Forests, rocks and bushes](scattered-models.md#performance).
-- Shadows are one of the most expensive parts of a 3D scene: lower the **Shadow quality** or the **Shadow distance** of the directional light, or disable shadows on the objects that don't need them.
+- Shadows are one of the most expensive parts of a 3D scene: lower the **Shadow quality** or the **Shadow distance** of the directional light, or disable shadows on the objects that don't need them. To still have shadows far away, combine a short shadow distance with [distant shadows](/gdevelop5/objects/3d-light/#shadows-in-large-outdoor-scenes).
 - Layer effects like ambient occlusion, depth of field or bloom look great but are expensive: try your game on a phone and keep the ones that matter.
+- Use the **Adaptive resolution** effect to [adapt the resolution to the device](/gdevelop5/tutorials/how-to-debug-poor-performance/#adapt-the-resolution-of-3d-games).
 - Holes make the terrain a bit slower to draw: only the terrains with holes pay this cost.
 
 See also [how to improve the performance of a game](/gdevelop5/tutorials/how-to-debug-poor-performance).
