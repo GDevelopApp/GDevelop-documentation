@@ -29,6 +29,16 @@ Examples:
  - ✅ Name = ColorTools, Full Name = Color tools
  - ✅ Name = WebSocketClient, Full Name = WebSocket networking client
 
+### Search phrases
+
+Extensions, custom behaviors and custom objects have **search phrases**, used to find them when searching. Write one phrase per line, describing when to use it with the words of a game creator who doesn't know its name.
+
+Examples for a minimap extension:
+
+ - ❌ `Minimap extension`
+ - ✅ `minimap in a corner of the screen`
+ - ✅ `radar on the HUD`
+
 ### Update extension version numbers
 
 The version number should follow [semantic versioning](https://semver.org/). This means that the version should be in the `number.number.number`/`major.minor.patch` format. When you make an update to the extension, those criteria should be followed while increasing the version number:
