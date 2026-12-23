@@ -37,7 +37,7 @@ Once you are ready, click on **Package**.
 Now, wait for the game to be built. It can take a few minutes depending on the platforms you've chosen.
 There are a few steps, during which the game is exported, compressed, uploaded to the online build service and built.
 
-When finished, you will see a download button for each platform that was selected for your game. Use the download buttons to receive the files that you can distribute to play to your game.
+When finished, you will see a download button for each platform that was selected for your game. Use the download buttons to receive the files that you can distribute to play to your game. If the download doesn't start, open the menu next to the button, choose **Copy download link** and paste the link in your browser.
 
 ![](/gdevelop5/publishing/publish-desktop-export.gif)
 

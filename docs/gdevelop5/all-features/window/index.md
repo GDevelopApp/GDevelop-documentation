@@ -8,6 +8,8 @@ The window of the game is the area in which the game is displayed. It DOES NOT r
 ## Fullscreen
 The "De/activate fullscreen" action allows you to toggle the game between fullscreen on/off. When the window is in fullscreen, it will take up as much area as possible. You can control the action using the "YES" and "NO" actions.
 
+To launch a game directly in fullscreen on Windows, macOS and Linux, enable **Start in fullscreen on desktop** in the [game properties](/gdevelop5/interface/project-manager/properties).
+
 ## Window margins
 The margin of the window is the distance between the side of the window and the game window displayed. Shown below is the preview of a game with 100 px margins on all 4 sides.
 
