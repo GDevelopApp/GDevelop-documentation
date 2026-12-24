@@ -24,6 +24,8 @@ Contrary to 3D light objects, light effects don't have a position in the scene, 
 
 By default, a directional light draws shadows only for what the camera sees, up to its **Shadow distance**. Reducing this distance concentrates the shadow map on a smaller area, making shadows sharper. The **Shadow intensity** controls how dark the shadows are, and the **Shadow softness** blurs their edges.
 
+In large scenes, use the **Distant shadows distance** to draw less precise shadows farther than the shadow distance. This way, shadows stay sharp near the camera, and don't suddenly appear on distant objects when the camera comes closer. It must be larger than the shadow distance to have an effect. Set it to `0` to disable distant shadows, for example if the game is too slow on some devices.
+
 ## Avoiding shadow artifacts
 
 When [3D model objects](/gdevelop5/objects/3d-model/) both cast and receive shadows, you may notice darkened patterns appearing on their surfaces. The **Shadow bias** property of lights can be used to prevent this issue, known as "shadow acne". Choose a value small enough to avoid creating a visible gap between shadows and objects (such as `0.001`), but not so small that it causes shadow glitches at low or medium quality settings.

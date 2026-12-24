@@ -50,13 +50,22 @@ Each upload creates a build, and the dashboard lists all of them under **Exports
 
 ![The list of the builds of a game, with the build currently online](/gdevelop5/publishing/web/game-builds.png)
 
-## Adding a thumbnail
+## Adding a thumbnail and a video
 
 A thumbnail in 16:9 makes your game far more attractive on gd.games, and we recommend adding one.
 
 Open **Edit details** from the game dashboard, then click **Select thumbnail** or **Change a thumbnail**. This is also where you write the name and the description shown to players on your game page.
 
 ![The game details, with the thumbnail of the game and the Change thumbnail button](/gdevelop5/publishing/web/game-thumbnail.png)
+
+You can also show a few seconds of gameplay. A first video is recorded automatically during your previews, but you can choose what is shown by recording your own:
+
+1. Open the project of the game, then **Edit details** from the game dashboard.
+2. Click **Record a video**. A preview of the game is launched.
+3. Go to an interesting moment of the game, click **Record** and play after the countdown.
+4. Check the result, then click **Use this video**, or **Record again** if you're not happy with it.
+
+If you don't want videos and screenshots to be taken during previews, disable it in the [preferences](/gdevelop5/preferences).
 
 ## Taking your game off gd.games
 

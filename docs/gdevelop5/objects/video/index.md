@@ -48,6 +48,10 @@ You can also choose:
 
     All the following conditions and actions refer to the conditions and actions in `Video` category.
 
+## Size of a video
+
+Like other objects, the size of a video can be changed during the game with the actions to change the width, height or size of an object: for example, to make it fill the screen.
+
 ## Duration of video
 
 The `Duration` condition tests the length of the video with the value entered depending upon the `Sign of the test` used.

@@ -83,6 +83,19 @@ There are three different actions depending on the type of parameter you want to
 - **Effect property (string)** — for text values such as the texture file path used by the Displacement effect.
 - **Effect property (boolean)** — for yes/no toggles exposed by some effects.
 
+## Improving the look and speed of 3D layers
+
+Some effects are made for layers displaying 3D objects:
+
+- **Color grading** gives a mood to the image: contrast, tint of the dark and bright parts, sharpness, vignette and film grain. For example, tint the dark parts in blue and the bright parts in orange for a cinematic look. Put it after the tone mapping effect, if you use one.
+- **Light shafts** draws rays of sun in the haze, cut by the shadows of objects: useful for a forest, or light coming through windows. It needs a [directional light](/gdevelop5/objects/3d-light/#directional-light-shadows) with shadows, fitted to the camera view. Put it before the tone mapping effect, if you use one.
+- **Ambient occlusion** darkens corners and the contact between objects. In outdoor scenes, increase **Preserve bright areas** so that areas in the sun are not darkened.
+- **Adaptive resolution** lowers the resolution of the 3D rendering when the game is too slow for the device (like phones or old computers), and raises it back when possible. Other layers, like the interface, stay sharp. It has no effect in the editor: launch a preview to try it.
+
+!!! tip
+
+    To let players choose the quality in the settings of your game, set the same value for the minimum and maximum resolutions of the **Adaptive resolution** effect: the resolution is then fixed. Change both with the **Effect property (number)** action.
+
 ## Reference
 
 All effects are listed in [the effects reference page](/gdevelop5/all-features/effects/reference/).
