@@ -105,6 +105,8 @@ If you're working on a **local project** (saved on your computer) rather than a 
 
 Your previous conversations are kept in the **chat history**, with the chats of the currently opened project listed first. From there you can reopen an earlier chat to continue it, or **rename**, **archive** and **delete** chats to keep your history tidy.
 
+When a chat gets long, the AI summarizes it by itself and continues from this summary. To do it earlier, for example before asking for the next step of your game, open the details of your AI usage near the message box and click **Summarize now**.
+
 ## Cost of AI requests
 
 Each request uses some of your **AI usage**, depending on how much work and "thinking" it involves: a quick question costs very little, while building several events at once costs more. The reasoning level also matters — higher levels use more.

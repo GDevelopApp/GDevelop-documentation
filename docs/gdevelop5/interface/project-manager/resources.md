@@ -28,6 +28,14 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
+### List and folder views
+
+Use the buttons next to the search bar to switch between the **List view**, showing all the resources together, and the **Folder view**, following the folders of your project. The folder view is easier to browse when the files of the game are organized in several folders.
+
+### Finding where a resource is used
+
+When a resource is selected, **Usages of this resource** in the properties panel lists the objects and events using it, as well as other usages like layer effects or the loading screen. Check it before replacing or removing a resource.
+
 ### Editing the file path
 
 **File path** is the location where the resource is located on your computer.

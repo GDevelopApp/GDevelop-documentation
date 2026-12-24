@@ -47,9 +47,9 @@ The **Help and tutorials** section is where the hints, embedded tutorials and an
 
 The **Events Sheet** section changes how the events are displayed and edited: object thumbnails, assignment operators (`+=` instead of *add*), indentation size, warnings about deprecated actions and conditions.
 
-The **Previews & Saves** section gathers everything happening when you launch a preview: saving the project beforehand, opening the diagnostic report, taking a screenshot for the game dashboard, and, on the desktop version, how the preview window itself behaves.
+The **Previews & Saves** section gathers everything happening when you launch a preview: saving the project beforehand, opening the diagnostic report, taking a screenshot and recording a video for the game dashboard and [gd.games](/gdevelop5/publishing/web), and, on the desktop version, how the preview window itself behaves.
 
-The **Scene editor** section lets you display the objects in 3D and show profiling information while editing a scene.
+The **Scene editor** section lets you display the objects in 3D, go back to the old 2D editor and show profiling information while editing a scene. You can also choose what double-clicking an object does: show it in the properties panel, or open the object editor window.
 
 ## Keyboard shortcuts
 
