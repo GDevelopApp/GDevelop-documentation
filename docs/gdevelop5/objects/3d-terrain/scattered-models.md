@@ -23,6 +23,7 @@ In the properties of the object:
 
 - **Copies grow**: **everywhere** in the area, or only where they are **painted** with the brushes or the edits (see below). Painted is best for forests with clearings, groves along roads, or rocks at the foot of cliffs.
 - **Grows on terrain layer**: copies only grow on this layer of the terrain, away from its borders. Paint roads and paths with another layer, and trees never stand on them.
+- **Objects to keep clear**: nothing grows under these objects, like [3D roads and rivers](/gdevelop5/objects/3d-road) or houses. Write their names, separated by commas.
 - **Maximum slope**: no copies on steeper ground. Use a low value for trees, and a higher one for rocks.
 - **Minimum ground Z** and **Maximum ground Z**: no copies under the water level (set the minimum to the Z of the water) or above the tree line on mountains (set the maximum).
 - **Density**: the number of copies in a square of 100 x 100 pixels. Copies are placed at random in a grid, so they never pile up on each other.

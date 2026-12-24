@@ -12,6 +12,8 @@ The terrain comes with two companion objects, which follow its shape automatical
 - **Terrain grass**: thousands of blades of grass swaying in the wind, growing where the ground is painted with grass. See [Grass](grass.md).
 - **Scattered models**: forests, rocks, bushes or flowers made of hundreds or thousands of copies of a 3D model, drawn much faster than an object for each tree. See [Forests, rocks and bushes](scattered-models.md).
 
+To add roads, paths and rivers with sharp borders, bends and bridges, use the [3D road and 3D river](/gdevelop5/objects/3d-road) objects, which can shape the terrain under them.
+
 The terrain can also have holes for the entrances of [tunnels and caves](holes-and-tunnels.md), and be tinted or made wet (see [Sculpting and painting](sculpting-and-painting.md)).
 
 !!! tip

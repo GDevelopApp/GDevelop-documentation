@@ -7,7 +7,7 @@ title: 3D terrain tips and best practices
 
 1. **Start from a shape**: choose a relief (hills, mountains, island) and try a few seeds, or import a heightmap. It's faster than sculpting everything from a flat ground.
 1. **Sculpt the big shapes first**, with a big brush and a low strength: hills, valleys, the coast of an island. Then add the details with smaller brushes.
-1. **Prepare the places for buildings and roads**: flatten the ground under buildings, and flatten the bed of roads before painting them.
+1. **Prepare the places for buildings and roads**: flatten the ground under buildings, and flatten the bed of roads before painting them. For roads with lines, kerbs or bridges, draw them with the [3D road](/gdevelop5/objects/3d-road) object, which flattens the ground for you.
 1. **Paint the layers**: roads and paths with their own layer, sand on beaches, dirt under trees. Grass and trees only grow on the layers you choose, so painting also decides where they grow.
 1. **Add grass, forests and rocks**, then erase them where they are not wanted (around houses, on the paths of the player).
 1. **Place the other objects last**: objects placed on the terrain don't follow the ground when you sculpt under them.
