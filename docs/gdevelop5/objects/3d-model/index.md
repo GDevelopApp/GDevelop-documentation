@@ -18,7 +18,7 @@ If you need to create walls, plane grounds or other rectangular/cubic 3D objects
 When you add a 3D model object, you can configure its animations in the object properties:
 
 - Each animation has a **name** (how you reference it in events), a **source** (the animation name from the GLB file), and a **loop** setting (whether the animation repeats).
-- The first animation in the list plays automatically when the object is created.
+- The first animation in the list plays automatically when the object is created. You can choose another one for an instance placed on the scene, from its properties in the scene editor.
 - You can switch between animations during gameplay using actions in the events sheet.
 
 ### Animation playback control
@@ -52,6 +52,14 @@ The model can be set up to react to lighting in different ways through the **Mat
 - **Basic**: No lighting or shadows are applied. The model uses its base colors without any lighting calculations. Use this for stylized looks or UI elements.
 - **Standard without metalness**: Lighting is enabled, but metalness properties are removed from the material. This often produces better-looking results for most game assets and is the recommended default.
 - **Keep original**: Preserves the original material properties from the GLB file, including metalness and roughness values. Use this if your 3D model was carefully authored with specific material properties.
+
+## Tint and opacity
+
+Use the **Tint color** action to multiply the colors of a model by another color. For example, make an enemy flash in red when it's hit, give a color to each team or highlight the selected character. Use white to go back to the original colors.
+
+You can also change the **opacity** of a model, for example to fade out a defeated enemy or to show a ghost.
+
+These changes only apply to the chosen instances, not to all the instances of the object.
 
 ## Shadows
 

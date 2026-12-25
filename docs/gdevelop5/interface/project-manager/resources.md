@@ -40,6 +40,10 @@ When you have a resource selected and you click **edit**, you'll be prompted to 
 
     A file path can be a URL, this URL will be requested and loaded at the startup of the game.
 
+### Finding where a resource is used
+
+The properties panel lists the **usages** of the selected resource: the objects and the events using it, as well as other places like layer effects or the loading screen. Click on an object or on events to open them. This is useful before replacing or removing a resource.
+
 ### Smoothing
 
 Images can appear blurry if they're scaled to a ratio they were not meant to be, or scaled at the correct ratio but to the wrong size. Image smoothing can help with scaling in any game that does not use pixel art. You can disable/enable image smoothing by toggling the option **Smooth the image** for the object that is selected in the resource tab. When your project properties **scale mode** is set to linear, all assets added to the project will start with this toggled on. But if **scale mode** is set to nearest, all assets added to the project will start with this toggled off.
@@ -60,6 +64,10 @@ Images can appear blurry if they're scaled to a ratio they were not meant to be,
 This allows you to preload audio files as music/sound, making them start quickly as you don't have to wait for the audio to load. If the appropriate toggle isn't checked, the first time this audio file is played it may be distorted as it's loaded in.
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230310-181721.png)
+
+### Browsing resources by folder
+
+If the files of your project are organized in folders, switch from the **List view** to the **Folder view** with the buttons next to the search bar. You can then browse the resources folder by folder, and select or delete several of them at once.
 
 ### Keyboard navigation
 

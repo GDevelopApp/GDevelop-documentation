@@ -19,6 +19,16 @@ If your game is running slowly, it's a good idea to look at these common culprit
 
 * Do you use effects on your layers? If yes, having too many effects can slow down your game rendering, especially on mobile phones.
 
+## Adapt the graphics to the device
+
+A 3D game running well on your computer can be too slow on a phone. Rather than making the game less beautiful for everyone, you can adapt it to each device:
+
+* Add the **Adaptive resolution** effect to your 3D layer. It lowers the resolution of the 3D rendering when the game is too slow, and raises it back when possible. Other layers, like the interface, stay sharp.
+* Use the **Graphics quality is at least** condition to only enable costly effects, or show decorative details, when the device is powerful enough. The graphics quality is chosen according to the device, and lowered if the game stays too slow. As it can change during the game, don't use it for anything that changes the rules of the game.
+* Set the **Shadow quality** of [directional lights](/gdevelop5/objects/3d-light) to **Automatic**, so that shadows follow the graphics quality.
+
+You can also let players choose in the settings of your game, with the **Graphics quality** action.
+
 ## FPS counter
 
 Try adding an FPS (frames per second) counter to your game. This will allow you to measure if your optimizations are increasing the performance of your game. You can do this by modifying a text object, and setting it to **"FPS: " + ToString(ceil(1/TimeDelta()))** or:
