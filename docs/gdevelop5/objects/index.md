@@ -27,6 +27,7 @@ GDevelop offers a wide variety of objects, each designed for a specific use. Bel
     - [3D Box](/gdevelop5/objects/3d-box): boxes with an image on each face, for walls, floors and crates.
     - [3D Light](/gdevelop5/objects/3d-light): spot lights and point lights.
     - [3D Terrain](/gdevelop5/objects/3d-terrain): a ground with hills and valleys, sculpted and painted in the scene editor, with grass and forests.
+    - [3D Road, river and guardrail](/gdevelop5/objects/3d-road): roads, race tracks, paths and rivers drawn point by point in the scene editor.
     - [3D Particle Emitter](/gdevelop5/extensions/particle-emitter3d/): fire, smoke, explosions and magic in 3D.
 - **Display text** (like scores, dialogues, or labels):
     - [Text](/gdevelop5/objects/text)

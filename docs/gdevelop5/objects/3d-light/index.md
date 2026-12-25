@@ -24,6 +24,45 @@ Contrary to 3D light objects, light effects don't have a position in the scene, 
 
 By default, a directional light draws shadows only for what the camera sees, up to its **Shadow distance**. Reducing this distance concentrates the shadow map on a smaller area, making shadows sharper. The **Shadow intensity** controls how dark the shadows are, and the **Shadow softness** blurs their edges.
 
+### Shadows in large outdoor scenes
+
+In an open world or a racing game, a short shadow distance leaves the trees and buildings far away without any shadow, while a long one makes the shadows near the player blurry. Set a **Distant shadows distance** to get both: shadows stay sharp up to the shadow distance, then less precise shadows are used up to this second distance.
+
+![A village where the houses and trees far away have shadows only with distant shadows](distant-shadows.jpg)
+
+The objects far away must then be drawn a second time to compute their shadows. This is usually worth it for landscapes, but it can be slow in scenes with a lot of objects casting shadows. Disable the shadows of small objects, like grass or pebbles, and consider doing without distant shadows on mobile phones.
+
+## Light shafts
+
+The **Light shafts** layer effect shows the rays of the sun in the air: between the trees of a forest, through a window, or around a building at sunset.
+
+![The sun behind a tree, with and without light shafts](light-shafts.jpg)
+
+The rays come from the shadows of the directional light, so they only appear if the layer has a directional light with **Shadow casting** enabled, and objects casting shadows. If you don't see them:
+
+- Look in the direction of the sun, with objects partly hiding it. A low sun gives the most visible rays.
+- Check that the **Distance** of the effect is not longer than the **Shadow distance** of the directional light.
+
+!!! note
+
+    Distant shadows and light shafts don't work with the legacy **Rendering mode** of the directional light, which may still be used by older projects. Choose "Fitted to camera view" instead.
+
+## Setting the mood with color grading
+
+The **Color grading** layer effect gives a style to the whole image, like the final touch made on a movie: warm highlights for a sunset, blue shadows for a cold night, darker corners and film grain for a horror game.
+
+![A field of sunflowers, with and without color grading](color-grading.jpg)
+
+Tints work best when they are subtle: start from a grey, which doesn't change the colors, and move slightly toward the color you want.
+
+!!! tip
+
+    Effects are applied one after the other, so their order matters. A good order for a realistic outdoor scene is: ambient occlusion, light shafts, bloom, tone mapping, then color grading.
+
+    If ambient occlusion makes sunny areas look dirty, increase its **Preserve bright areas** property.
+
+These effects make games look better but have a cost, especially on mobile phones. See [how to adapt the resolution to the device](/gdevelop5/tutorials/how-to-debug-poor-performance/#adapt-the-resolution-of-3d-games).
+
 ## Avoiding shadow artifacts
 
 When [3D model objects](/gdevelop5/objects/3d-model/) both cast and receive shadows, you may notice darkened patterns appearing on their surfaces. The **Shadow bias** property of lights can be used to prevent this issue, known as "shadow acne". Choose a value small enough to avoid creating a visible gap between shadows and objects (such as `0.001`), but not so small that it causes shadow glitches at low or medium quality settings.

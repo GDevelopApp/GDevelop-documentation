@@ -7,7 +7,7 @@ title: 3D terrain tips and best practices
 
 1. **Start from a shape**: choose a relief (hills, mountains, island) and try a few seeds, or import a heightmap. It's faster than sculpting everything from a flat ground.
 1. **Sculpt the big shapes first**, with a big brush and a low strength: hills, valleys, the coast of an island. Then add the details with smaller brushes.
-1. **Prepare the places for buildings and roads**: flatten the ground under buildings, and flatten the bed of roads before painting them.
+1. **Prepare the places for buildings and roads**: flatten the ground under buildings, and flatten the bed of roads before painting them. For roads with lines, kerbs or bridges, draw them with the [3D road](/gdevelop5/objects/3d-road) object, which flattens the ground for you.
 1. **Paint the layers**: roads and paths with their own layer, sand on beaches, dirt under trees. Grass and trees only grow on the layers you choose, so painting also decides where they grow.
 1. **Add grass, forests and rocks**, then erase them where they are not wanted (around houses, on the paths of the player).
 1. **Place the other objects last**: objects placed on the terrain don't follow the ground when you sculpt under them.
@@ -35,8 +35,9 @@ Terrains are made for big worlds: the parts out of the screen are not drawn, and
 - Use a terrain resolution that fits the size of the world (see above).
 - Grass: put it only where the player can see it closely, lower its **fade distance** and its **density**. See [Grass](grass.md#performance).
 - Scattered models: lower the **draw distance** of small plants and rocks, and disable the shadows of small things. See [Forests, rocks and bushes](scattered-models.md#performance).
-- Shadows are one of the most expensive parts of a 3D scene: lower the **Shadow quality** or the **Shadow distance** of the directional light, or disable shadows on the objects that don't need them.
+- Shadows are one of the most expensive parts of a 3D scene: lower the **Shadow quality** or the **Shadow distance** of the directional light, or disable shadows on the objects that don't need them. To still have shadows far away, combine a short shadow distance with [distant shadows](/gdevelop5/objects/3d-light/#shadows-in-large-outdoor-scenes).
 - Layer effects like ambient occlusion, depth of field or bloom look great but are expensive: try your game on a phone and keep the ones that matter.
+- Use the **Adaptive resolution** effect to [adapt the resolution to the device](/gdevelop5/tutorials/how-to-debug-poor-performance/#adapt-the-resolution-of-3d-games).
 - Holes make the terrain a bit slower to draw: only the terrains with holes pay this cost.
 
 See also [how to improve the performance of a game](/gdevelop5/tutorials/how-to-debug-poor-performance).

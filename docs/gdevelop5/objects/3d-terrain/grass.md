@@ -17,6 +17,7 @@ The grass follows the ground: sculpt or paint the terrain, and the grass moves, 
 
 - **Grows on terrain layer**: blades only grow where this layer is painted on the terrain (usually layer 1, the grass layer). Paint a path, a road or a beach with another layer, and no grass grows there.
 - **Maximum slope**: no grass grows on steeper ground, like cliffs.
+- **Objects to keep clear**: no grass grows under these objects, like [3D roads and rivers](/gdevelop5/objects/3d-road) or houses. Write their names, separated by commas.
 - There is no grass in the [holes](holes-and-tunnels.md) of the terrain.
 
 The blades take the [tint](sculpting-and-painting.md#tinting-the-ground) of the ground under them: tint a patch of the meadow in yellow and the grass is dry there too.

@@ -10,6 +10,7 @@ nav:
         - 3D Model: 3d-model
         - 3D Light: 3d-light
         - 3D Terrain: 3d-terrain
+        - 3D Road, river and guardrail: 3d-road
     - Text:
         - text
         - BBText: bbtext
