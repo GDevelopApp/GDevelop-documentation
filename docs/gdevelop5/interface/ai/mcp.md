@@ -37,6 +37,7 @@ Then start your agent (or reload its MCP servers). Ask it something like *"What'
 - **Keep GDevelop open** with the project you want to work on. The agent can only work while GDevelop is running.
 - **Starting a new game:** if no project is opened, the agent can create one, from one of the GDevelop templates or empty. Like with GDevelop AI, the new project is saved in your cloud projects.
 - **The agent works on one window.** If you have several GDevelop windows, the agent uses the one you were using when it connected. To make it use another window, click on that window, then reconnect the agent (for example, with the `/mcp` command in Claude Code).
+- **Let GDevelop AI do the work:** you can ask the agent to send a request to [GDevelop AI](/gdevelop5/interface/ai/) and wait for its result. This uses the AI usage of your GDevelop account.
 - **See which agents are connected:** while an agent is working, its name is shown at the top right of the window. Click on it to open the settings of the connection.
 - **If you open another project**, the agent is told about it on its next action, before changing anything: confirm with it that it's the project you want to work on.
 - **Save your work:** like your own changes, the changes of the agent are kept in the editor until the project is saved. Ask the agent to save, or save the project yourself. For a local project, keep a copy (or use version control) before asking for big changes.

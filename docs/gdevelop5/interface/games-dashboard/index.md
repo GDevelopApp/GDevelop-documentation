@@ -38,6 +38,8 @@ Through the game details view, a creator can configure their game's visibility o
 * **Enable ads and revenue sharing on the game page (on/off):** [Monetize your game](/gdevelop5/monetization/#publishing-on-platforms-with-integrated-ads) without setting up any web ads network.
 * **Collect feedback from players (on/off):** The game will display a banner to collect [player feedback](/gdevelop5/interface/games-dashboard/player-feedback/) through gd.games website
 
+You can also record a short **video** of your game, displayed on gd.games in addition to the thumbnail. A first one is recorded automatically during your previews: open the project of the game and record it again to show its best moments.
+
 To learn how to publish to the gd.games platform and configure the privacy of the links follow [these instructions](/gdevelop5/publishing/web/).
 
 

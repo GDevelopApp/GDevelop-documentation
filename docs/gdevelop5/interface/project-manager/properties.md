@@ -19,6 +19,7 @@ It is in these properties, you can find:
 * **Game resolution width:** The width of the game area and default window width.
 * **Game resolution height:** The height of the game area and default window height.
 * **Game resolution resize mode:** Adjusting the rendering area to the game window to fit the size of the screen it's in. You can choose to adjust the game's width or height, or to not change the game's rendering area.(in which case, the game will run with black margins)
+* **Start in fullscreen on desktop:** Launch the game in fullscreen on Windows, macOS and Linux, without needing any event. To let players switch it on or off, use the [fullscreen action](/gdevelop5/all-features/window).
 * **Minimum FPS:** By default, 20 is the minimum number of frames per second. If the game doesn't run over this framerate (because of lag, or the device/computer is not powerful enough), the game will be slowed down.
 * **Maximum FPS:** By default, 60 is the maximum number of frames per second. If this value is set to 0, the game will run at the highest framerate the device/computer it's running on can handle.
 * **Scale mode (also called "Sampling"):** when set to linear, textures will be antialiased, meaning that their edges will be smoothed and the image will render well even if resized. Set to "nearest" to keep pixels visible, without any interpolation. This is the setting for games that use pixel art, or games are pixel perfect.
@@ -32,6 +33,8 @@ It is in these properties, you can find:
 ## Branding and Loading screen
 
 In the top right corner of the game properties window, you can select **Branding and Loading Screen** which will show you options for customizing the loading screen at the beginning of your game. From this tab you will be able to pick if your game has the GDevelop watermark, logo on startup, or both. As well as some other customization options.
+
+For 3D games, keep **Warm up scenes before showing them** enabled: the first frame of each scene is prepared while the loading screen is still displayed, which avoids a freeze when the scene starts. The events of this first frame are run behind the loading screen.
 
 To remove both the watermark and GDevelop logo from your game, please [get a subscription](/gdevelop5/interface/profile) to help supporting GDevelop.
 

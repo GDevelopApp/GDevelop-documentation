@@ -47,6 +47,18 @@ If you have multiple layers, you can add the same effect to all of your layers.
 
     The background color of the scene cannot have any effect applied. For a background that is more than a single color, you can use a [Tiled Sprite](/gdevelop5/objects/tiled_sprite) and apply an effect to the layer that object is on.
 
+## Improve the look of 3D layers
+
+Once the [lights](/gdevelop5/objects/3d-light) of a 3D layer are set up, some effects help to give it a mood:
+
+- **Light shafts** shows rays of sun in the haze, cut by the shadows of objects. It needs a directional light with shadows fitted to the camera view.
+- **Color grading** adjusts the contrast and sharpness, tints the dark and bright parts of the image, and adds a vignette or film grain.
+- **Ambient occlusion** darkens corners and the contact between objects. For outdoor scenes, increase **Preserve bright areas** so that places in the sun are not darkened.
+
+The order of effects matters: put light shafts before the tone mapping effect, and color grading after it.
+
+If these effects are too demanding for some devices, see how to [adapt the graphics to the device](/gdevelop5/tutorials/how-to-debug-poor-performance/#adapt-the-graphics-to-the-device).
+
 ## Enabling or disabling an effect during the game
 
 You can toggle an effect on or off without removing it entirely. Use the **Enable effect on a layer** action, specifying the layer name, the effect name, and whether to enable or disable it. The **Layer effect is enabled** condition lets you check the current state of an effect.
