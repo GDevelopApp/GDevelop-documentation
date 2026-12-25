@@ -108,6 +108,10 @@
     {
       "date": "2026-09-19",
       "summary": "Improved object-picking docs: documented how conditions comparing two objects filter picked instances, including the asymmetric behavior of inverted conditions (only the first object is filtered)"
+    },
+    {
+      "date": "2026-12-25",
+      "summary": "Improved file system and screenshot docs: documented Read a directory, waiting for async actions, folder creation rules, home folder and path expressions, and fixed broken formatting, titles and outdated notes"
     }
   ]
 }
