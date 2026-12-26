@@ -39,6 +39,26 @@ If your game has a settings menu, you may want to let the player choose. Give th
 
 In the same menu, you can also disable the most expensive effects, like ambient occlusion, for the "Low" quality.
 
+## Adapt the graphics quality to the device
+
+GDevelop estimates a **graphics quality** for the device running the game: low, medium or high. It is lowered when the game stays too slow for a few seconds. If the **Adaptive resolution** effect is used, the resolution is lowered first, as this is less visible.
+
+You can use it to make a game look good on powerful computers while staying smooth on phones:
+
+- Set the **Shadow quality** of a directional light to **Automatic**, so that its shadows follow the graphics quality. [Distant shadows](/gdevelop5/objects/3d-light/#shadows-in-large-outdoor-scenes) are then only drawn in high quality.
+- In events, use the **Graphics quality is at least** condition to only enable costly effects or show decorative details when the device can handle them.
+- In a settings menu, let the player choose the quality with the **Graphics quality** action. Set it to "auto" to go back to the automatic quality.
+
+!!! warning
+
+    The graphics quality differs between players and can change during the game. Only use it for how the game looks, never for its rules: for example, don't remove obstacles or enemies in low quality.
+
+## Avoid freezes when a 3D scene starts
+
+The first time 3D objects and effects are displayed, the graphics card has to prepare them, which can freeze the game for a moment. Enable **Warm up scenes before showing them** in the [loading screen settings](/gdevelop5/interface/project-manager/properties/#branding-and-loading-screen) to do this preparation while the loading screen is still displayed. This is recommended for most 3D games, and has no effect on games that only use 2D.
+
+The events of the first frame of the scene are also run behind the loading screen.
+
 ## FPS counter
 
 Try adding an FPS (frames per second) counter to your game. This will allow you to measure if your optimizations are increasing the performance of your game. You can do this by modifying a text object, and setting it to **"FPS: " + ToString(ceil(1/TimeDelta()))** or:
