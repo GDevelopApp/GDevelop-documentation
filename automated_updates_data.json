@@ -108,6 +108,10 @@
     {
       "date": "2026-09-19",
       "summary": "Improved object-picking docs: documented how conditions comparing two objects filter picked instances, including the asymmetric behavior of inverted conditions (only the first object is filtered)"
+    },
+    {
+      "date": "2026-12-18",
+      "summary": "Improved tiled sprite docs: fixed typos and a misleading default-size claim, explained how scale resizes the object instead of the image, added offset scrolling direction/TimeDelta/parallax tips, and documented runtime image, tint and opacity changes"
     }
   ]
 }
