@@ -69,6 +69,10 @@ Two rules to keep in mind:
 - **Always `await`** the functions that play the game (`stepFrames`, `stepUntil`, `goToScene`...): a missing `await` ends the test after a single frame.
 - **Arrange, then assert**: it's fine to use `spawn` or `setSceneVariable` to set up the exact situation to test, but never use them to fake the very thing the test then checks.
 
+### Testing a multiplayer game
+
+Tests can simulate a lobby game and its other players with `harness.multiplayer`, without any network connection or second window. For example, `harness.multiplayer.startLobbyGame(...)` starts the game with the players you want, so that you can check what happens on the game of the host and on the game of another player. Ask the AI to write these tests: it knows how to simulate the other players.
+
 ## Examples
 
 ### 1. The player can jump

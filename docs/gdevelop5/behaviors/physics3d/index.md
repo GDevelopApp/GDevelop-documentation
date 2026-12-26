@@ -130,6 +130,10 @@ A car usually weight about 1,500 kg. It can be a good value to start
 
 When a car jumps off from a slope, you may want to give back control to the player by making quickly it go back on the road. It's better to use the gravity scale instead of the mass for this because it won't affect the car acceleration and collision.
 
+**Suspension**
+
+The **suspension frequency** makes the suspension stiffer. Increase it when you increase the gravity scale, otherwise the car stays crushed on its wheels. The **suspension damping** reduces how long the car bounces after a landing, and the **suspension travel** lets the wheels move further up and down, which is useful for off-road cars.
+
 ### Avoid cars to slip when it turns
 
 **Friction**
@@ -139,6 +143,12 @@ Cars with greater friction can turn at higher speed without slipping. The fricti
 !!! tip
 
 	**Gravity scale** and **mass override** also change how cars slip. Make sure you have followed the steps described in the above sections first.
+
+### Make cars easier to steer
+
+At high speed, turning the wheels too much makes a car slip or roll. Set a **max cornering force** to reduce the steering angle as the car goes faster: a value around `2` feels like an arcade racing game.
+
+The **steer return speed** makes the wheels straighten progressively when the player releases the controls, instead of instantly.
 
 ### Setup how fast cars move
 
@@ -150,6 +160,8 @@ You set the **engine inertia** to adjust how fast the car accelerate:
 The **max engine speed** allows to adjust how fast a car can go.
 
 The **max engine torque** allows to climb slopes faster.
+
+The car has no engine power while it switches gears. Reduce the **gear switch duration** for a more continuous acceleration, and change the **engine speed to shift up** and **to shift down** to choose when gears are switched.
 
 !!! tip
 
