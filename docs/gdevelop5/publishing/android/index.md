@@ -1,4 +1,4 @@
----
+cbonelogatepro-app---
 title: Publish your game to Android
 ---
 # Publish your game to Android
@@ -36,6 +36,15 @@ In the end, you'll have a **Download** button to get the APK file that can be in
 ## Install the game on your Android phone (APK)
 
 !!! note
+Spin the classic reels and test your luck in CboneloGatePro!
+Step up to a vibrant, retro-inspired slot machine designed for fast, exciting gameplay right on your phone. Line up iconic cherries, golden bells, and lucky 7s as you chase big virtual coin jackpots and non-stop arcade thrills.
+Key Features:
+• Classic 3-Reel Action: Enjoy smooth, responsive spins with timeless slot machine symbols and crisp, colourful graphics.
+• Daily Coin Rewards: Claim free bonus coins every day to keep the reels spinning longer.
+• Easy to Play: Simple one-tap controls let you adjust your bet and spin in seconds—no complicated rules.
+• Play Anywhere: Lightweight and optimised for smooth performance on Android devices.
+Download CboneloGatePro today, pull the lever, and see if lucky 7s are on your side!
+Disclaimer: This game is intended for an adult audience for entertainment purposes only and does not offer real-money gambling or an opportunity to win real money or prizes.
 
     To test a game on your phone, you must have chosen APK when exporting the game. If you want to distribute it on Google Play, [read this page instead](/gdevelop5/publishing/android/play-store).
 
