@@ -19,6 +19,7 @@ When you add a 3D model object, you can configure its animations in the object p
 
 - Each animation has a **name** (how you reference it in events), a **source** (the animation name from the GLB file), and a **loop** setting (whether the animation repeats).
 - The first animation in the list plays automatically when the object is created.
+- To start an instance with another animation, select it in the scene editor and choose its **Animation** in the properties panel.
 - You can switch between animations during gameplay using actions in the events sheet.
 
 ### Animation playback control
@@ -52,6 +53,12 @@ The model can be set up to react to lighting in different ways through the **Mat
 - **Basic**: No lighting or shadows are applied. The model uses its base colors without any lighting calculations. Use this for stylized looks or UI elements.
 - **Standard without metalness**: Lighting is enabled, but metalness properties are removed from the material. This often produces better-looking results for most game assets and is the recommended default.
 - **Keep original**: Preserves the original material properties from the GLB file, including metalness and roughness values. Use this if your 3D model was carefully authored with specific material properties.
+
+## Tint and opacity
+
+Change the **tint** of a 3D model during the game to multiply its colors by another one: a red flash when an enemy is hit, team colors, or a highlight on the selected object. A white tint gives back the original colors.
+
+Change the **opacity** to fade a model in or out, for example to make a defeated enemy disappear or to show the character through a wall. Opaque models are faded with a fine grain rather than being smoothly transparent.
 
 ## Shadows
 

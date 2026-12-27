@@ -58,6 +58,12 @@ Open **Edit details** from the game dashboard, then click **Select thumbnail** o
 
 ![The game details, with the thumbnail of the game and the Change thumbnail button](/gdevelop5/publishing/web/game-thumbnail.png)
 
+## Adding a gameplay video
+
+A short video shows players what your game is really like. Open the project of the game, then go to **Edit details** from the game dashboard and click **Record a video**. A preview is launched: play until you reach an interesting moment, record a few seconds of gameplay, and check the result before uploading it.
+
+Until you record one, a video taken automatically during your previews is used. You can turn this off in the [preferences](/gdevelop5/preferences).
+
 ## Taking your game off gd.games
 
 To remove your game from gd.games, open **Edit details** from the game dashboard and turn **Publish game on gd.games** off. Your builds and your analytics are kept: only the public page disappears.

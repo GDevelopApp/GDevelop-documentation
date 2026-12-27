@@ -52,6 +52,7 @@ The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to
 - **Start by asking the agent to explore the game.** It reads the scenes, objects and events before changing them, and makes better changes.
 - **Ask for gameplay tests.** Agents can write and run [gameplay tests](/gdevelop5/interface/gameplay-tests/) to check that a mechanic really works.
 - **Ask the agent to save at the end of each step**, so you can come back to a working version.
+- **Delegate to GDevelop AI if you want.** Your agent can ask [GDevelop AI](/gdevelop5/interface/ai/) to make a game or a change, then continue from the result. This uses your GDevelop AI usage, like a request made in the editor.
 
 ## Security
 
