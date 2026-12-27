@@ -19,6 +19,7 @@ It is in these properties, you can find:
 * **Game resolution width:** The width of the game area and default window width.
 * **Game resolution height:** The height of the game area and default window height.
 * **Game resolution resize mode:** Adjusting the rendering area to the game window to fit the size of the screen it's in. You can choose to adjust the game's width or height, or to not change the game's rendering area.(in which case, the game will run with black margins)
+* **Start in fullscreen on desktop:** The Windows, macOS and Linux versions of the game open directly in fullscreen. You can still let players switch during the game with the [fullscreen action](/gdevelop5/all-features/window/#fullscreen).
 * **Minimum FPS:** By default, 20 is the minimum number of frames per second. If the game doesn't run over this framerate (because of lag, or the device/computer is not powerful enough), the game will be slowed down.
 * **Maximum FPS:** By default, 60 is the maximum number of frames per second. If this value is set to 0, the game will run at the highest framerate the device/computer it's running on can handle.
 * **Scale mode (also called "Sampling"):** when set to linear, textures will be antialiased, meaning that their edges will be smoothed and the image will render well even if resized. Set to "nearest" to keep pixels visible, without any interpolation. This is the setting for games that use pixel art, or games are pixel perfect.
@@ -36,3 +37,9 @@ In the top right corner of the game properties window, you can select **Branding
 To remove both the watermark and GDevelop logo from your game, please [get a subscription](/gdevelop5/interface/profile) to help supporting GDevelop.
 
 ![](/gdevelop5/interface/project-manager/properties/pasted/20230309-200228.png)
+
+### Avoid freezes when a scene starts
+
+3D objects and effects must be prepared by the graphics card the first time they are displayed, which can freeze the game for a short time. With **Warm up scenes before showing them**, this is done while the loading screen is still displayed. This is recommended for most 3D games.
+
+Note that the events of the first frame of the scene are then run behind the loading screen.

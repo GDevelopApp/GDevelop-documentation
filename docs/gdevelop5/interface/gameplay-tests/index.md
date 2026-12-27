@@ -193,6 +193,32 @@ harness.assert(
 
 If this test fails, the profile attached to the result shows *where* the time goes (events, physics, rendering...) — a great starting point to optimize.
 
+## Testing multiplayer games
+
+[Multiplayer games](/gdevelop5/all-features/multiplayer) can be tested too, without opening several previews: `harness.multiplayer` simulates a lobby and the other players. For example, check that the character of a second player (an object with the **Multiplayer object** behavior) appears in the scene:
+
+```js
+await harness.goToScene('Level 1');
+await harness.multiplayer.startLobbyGame({
+  playerNumber: 1,
+  isHost: true,
+  players: [{ playerNumber: 2, username: 'Alice' }],
+});
+
+// The other player creates their character.
+await harness.multiplayer.addRemoteInstance('Player', {
+  owner: 2,
+  x: 300,
+  y: 100,
+});
+harness.assert(
+  harness.getObjects('Player').some((player) => player.x === 300),
+  'The character of the other player is in the scene'
+);
+```
+
+Also test your game as a player who is not the host, with `isHost: false`.
+
 ## Gameplay tests and the AI
 
 Gameplay tests work hand in hand with [GDevelop AI](../ai/index.md):

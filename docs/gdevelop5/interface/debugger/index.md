@@ -89,6 +89,10 @@ Here is an example of a variable named "Options", containing children variables 
 
 You can also change the value of the children variables like any other.
 
+## Read the logs in the console
+
+The console of the debugger shows the messages logged by your game, along with warnings and errors. When there are many of them, filter the logs by type or by group to only see what you're looking for. You can also copy all the displayed logs, for example to share them when asking for help, or clear the console before testing something again.
+
 ## Profile the performance of your game.
 
 The *Profiler* is a tool that measures the time spent on different aspects of your game while it is running. It then shows a breakdown of each section, including events. [Read more about using the profiler.](/gdevelop5/interface/debugger/profile-your-game)
