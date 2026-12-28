@@ -24,7 +24,7 @@ Yarn has been battle-tested on a number of commercial and indie games. If you co
 
 Yarn uses a special JSON file format to store its dialogue data.
 To create or edit an existing yarn JSON file, you need to first add an action to the event sheet in GD that requires it.
-That action is called "Load dialogue data from JSON file". Under the resource dropdown - regardless if you have any JSON resources yet - you will find a little brush button, which will let you open yarn and create/edit one.
+That action is called "Load dialogue tree from a JSON file". Under the resource dropdown - regardless if you have any JSON resources yet - you will find a little brush button, which will let you open yarn and create/edit one.
 
 ![](/gdevelop5/all-features/yarngd.png)
 
@@ -118,13 +118,27 @@ _other blah_
 
     Would you like throw the weird rock you found in the well?
 
-    \[putRockNode\](/yes do it)
+    \[\[yes do it|putRockNode\]\]
 
-     \[otherNode\](/I rather not)
+    \[\[I rather not|otherNode\]\]
 
     **<<endif>>**
 
 
+
+!!! warning
+
+    Text values must be written between quotes, both when setting and when comparing them: `<<set $playerClass to "wizard">>`, then `<<if $playerClass == "wizard">>`. Numbers, `true` and `false` are written without quotes. Forgetting the quotes around a text is a syntax error that prevents the dialogue from running properly.
+
+To only check if the player has already been to a node, you don't need a variable. Use `visited` with the title of the node:
+
+```
+<<if visited("strangeWell")>>
+Back at the well again?
+<<else>>
+I heard there is a strange well nearby.
+<<endif>>
+```
 
 Don't forget that you can put anything inside this **<<if ...>>**...**<<endif>>**  block -  be it other commands or dialogue choices leading to other branches.
 
@@ -165,9 +179,9 @@ This will simply tell yarn to continue to that node, without any user input. Use
 If you try to do conditional options like this:
 ```
 Ok kids we're gonna go with...
-[NotSure](/Actually, I'm not sure yet...)
+[[Actually, I'm not sure yet...|NotSure]]
 <<if $robot_head_0_done == 1>>
-    [PickRobotMascot0](/Frog Head)
+    [[Frog Head|PickRobotMascot0]]
 <<endif>>
 ```
 
@@ -177,11 +191,11 @@ The correct way to do this would be:
 ```
 Ok kids we're gonna go with...
 <<if $robot_head_0_done == 1>>
-    [NotSure](/Actually, I'm not sure yet...)
-    [PickRobotMascot0](/Frog Head)
+    [[Actually, I'm not sure yet...|NotSure]]
+    [[Frog Head|PickRobotMascot0]]
 <<else>>
-    [NotSure](/Actually, I'm not sure yet...)
-    [PickBirdMascot0](/Bird Head)
+    [[Actually, I'm not sure yet...|NotSure]]
+    [[Bird Head|PickBirdMascot0]]
 <<endif>>
 ```
 
@@ -189,10 +203,10 @@ If you want to just send the player to another node (PickRobotMascot0) without d
 ```
 Ok kids we're gonna go with...
 <<if $robot_head_0_done == 1>>
-    [PickRobotMascot0](/Frog)
+    [[Frog|PickRobotMascot0]]
 <<else>>
-    [NotSure](/Actually, I'm not sure yet...)
-    [PickBirdMascot0](/Bird Head)
+    [[Actually, I'm not sure yet...|NotSure]]
+    [[Bird Head|PickBirdMascot0]]
 <<endif>>
 ```
 
@@ -237,6 +251,34 @@ The demo does not use the entire capability of the extension and is aiming to pr
 - Set when a dialogue gets triggered - using the "Start Dialogue from branch..." action, and passing as a parameter the name of the node title where it will start from. That is typically the  root of a tree. In my example the npc object's dialogueBranch variable is used. That makes it easy to make many npcs and just change that in their properties
 - Tell the game engine how you want the dialogue data to be displayed to the player and used by the engine - for each of the three types
 - Set reusable commands to be triggered by Yarn - such as changing of avatars, playing of sound effects and any other game events to help tell your story.
+
+### Let the player make a choice
+
+When the dialogue line type is "options", use the "Select next option" and "Select previous option" actions to move the selection, and "Confirm selected option" to follow the chosen branch.
+
+Display the choices in a text object with the `DialogueTree::VerticalOptionsList(">")` expression, and update this text in an event using the "Selected option has changed" condition, as in the screenshot above.
+
+!!! warning
+
+    The "Selected option has changed" condition is required even if you display the choices in another way: "Confirm selected option" does nothing until this condition has been checked for the current selection. Use it in only one event, because it's true only once for each change.
+
+To make choices clickable, create one object for each choice, using `DialogueTree::OptionsCount()` to know how many are needed and `DialogueTree::Option(index)` to get their text (the first choice has the index 0). When one is clicked, use "Select option by number", then "Confirm selected option" once "Selected option has changed" is true.
+
+### Share variables between the dialogue and the game
+
+Dialogues can react to what happens in the game. For example, to let a merchant check if the player is rich enough, use the action "Set dialogue state number variable" to set `gold` before starting the dialogue. In Yarn, the merchant can then use `<<if $gold >= 50>>`.
+
+In the other direction, the "Compare dialogue state..." conditions and the `DialogueTree::Variable("gold")` and `DialogueTree::VariableString("playerName")` expressions let your events read what was set by the dialogue, for example to open a door after the player has accepted a quest.
+
+!!! note
+
+    The `$` is only used in Yarn. In GDevelop events, write the name of the variable without it: `gold`, not `$gold`.
+
+### Save the choices of the player
+
+Use the "Save dialogue state" action to store the dialogue variables and the visited branches in a global variable. You can then write this variable in a save file with the [storage actions](/gdevelop5/all-features/storage). When the game is loaded, read the global variable back and use "Load dialogue state".
+
+The line being displayed is not part of the state, so it's best to save when no dialogue is running. Use "Clear dialogue state" when the player starts a new game, so that choices from the previous one are forgotten.
 
 # Examples
 
