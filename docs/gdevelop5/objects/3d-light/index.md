@@ -30,7 +30,7 @@ In an open world or a racing game, a short shadow distance leaves the trees and 
 
 ![A village where the houses and trees far away have shadows only with distant shadows](distant-shadows.jpg)
 
-The objects far away must then be drawn a second time to compute their shadows. This is usually worth it for landscapes, but it can be slow in scenes with a lot of objects casting shadows. Disable the shadows of small objects, like grass or pebbles, and consider doing without distant shadows on mobile phones.
+The objects far away must then be drawn a second time to compute their shadows. This is usually worth it for landscapes, but it can be slow in scenes with a lot of objects casting shadows. Disable the shadows of small objects, like grass or pebbles, and consider doing without distant shadows on mobile phones: with the **Automatic** shadow quality, they are only drawn when the [graphics quality](/gdevelop5/tutorials/how-to-debug-poor-performance/#adapt-the-graphics-quality-to-the-device) is high.
 
 ## Light shafts
 
