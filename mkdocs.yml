@@ -99,6 +99,7 @@ plugins:
   # Redirect old pages:
   - redirects:
       redirect_maps:
+        "gdevelop5/community/contribute-to-the-assets-store/technical-specifications.md": "gdevelop5/community/contribute-to-the-assets-store/index.md"
         "gdevelop5/start.md": "gdevelop5/index.md"
         "fr/gdevelop5/start.md": "gdevelop5/index.md"
         "es/gdevelop5/start.md": "gdevelop5/index.md"

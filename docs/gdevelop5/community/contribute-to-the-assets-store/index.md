@@ -108,29 +108,48 @@ Generic names to avoid:
 - Item 37
 - Robert (a proper noun)
 
+### Include a license
+
+Put a `license.txt` file in the folder of your pack, with your name (or the name of the original author).
+
+!!! danger
+
+    Free asset packs with unclear licenses won't be accepted. In this case, you should get in touch with the author for clarifications and ask if they allow redistribution of their assets. The license must:
+
+    - Allow to use the assets for free and for any purpose
+    - Allow modifications or derived work
+    - State if attribution is required or not
+
 ## Package your art
 
-There are two ways you can package your Asset Pack to submit it to the GDevelop Store:
+Asset packs are created directly in the GDevelop editor: set up your objects with your art, then export them. The exported `.gdo` file contains the complete configuration of the objects and the folders you organized them in.
 
-- **Recommended:** Set your objects through the engine, and export the `.gdo` file that was automatically generated. This file will include the complete object configuration and folder structure as set up in the engine.
+!!! warning
+
+    Always use the editor to create the `.gdo` file. Don't write or modify it by hand, with a script or with an AI tool: the objects could be broken or impossible to import.
 
 <div class="video-container">
   <iframe src="https://www.youtube.com/embed/gP-BLpGyRbk" frameborder="0" allowfullscreen></iframe>
 </div>
 
-To export a `.gdo` file from the GDevelop editor, follow these steps:
+### Export your pack
 
 - Create an empty scene.
-- Create objects that use your art.
-- Right click on **Scene Objects** and choose **Export as a pack**.
+- Create objects that use your art, and organize them in folders.
+- Right-click on **Scene Objects** and choose **Export all objects as assets**.
+- In the dialog, choose **Export as a pack**.
 
 ![](export-gdo.png)
 
+### Check your pack by importing it
 
-- **Manual packaging:** Set your files manually, if you have a large number of assets, you can create a pack by manually organizing the files without using the game engine editor, following [the provided technical specifications](./technical-specifications.md).
+Before submitting your pack, make sure that it works as expected for the creators who will use it:
 
+- Open a new, empty project.
+- Right-click on **Scene Objects** and choose **Import assets**, then select your `.gdo` file.
+- Add the objects to the scene and check their animations, sizes and collision masks.
 
-
+If something is wrong, fix the objects in your original project and export the pack again.
 
 ### Fit art with an object
 
@@ -153,6 +172,16 @@ Put your audio files `.aac`, `.wav`, `.mp3` (prefer `.aac`) directly into an `Au
         🚨 Careful about the size! Players are sensitive to the size of a game download (especially on mobile and on the web). **Try to keep music file sizes around 1 to 2 MB.  In rare cases, these can be 4 or 5 MB, but not larger.** Consider downgrading the quality a bit to keep the music files around these sizes.
     Sound effects are usually even smaller. If a sound file is larger than 200 or 300 KB, consider downgrading the quality.
 
+A great tool to convert audio files to AAC format is [fre:ac](https://www.freac.org/). It's free, open-source, cross-platform and can process batches of files.
+
+- Choose the encoder called "Fraunhofer FDK AAC Encoder".
+- Select "File format > AAC"
+- Select "Quality > Set Quality > 3"
+
+![](freac-aac.jpg)
+
+![](freac-quality.jpg)
+
 ### Other objects
 
 If you are in doubt, ask to the GDevelop team or the community if your files can be supported by an objects, or fit a [custom objects (prefab)](/gdevelop5/objects/custom-objects-prefab-template/).
@@ -170,11 +199,10 @@ GDevelop have several limitation for now, as they are:
 
 ## Something unclear?
 
-Ask a question on [this Trello board](https://trello.com/c/s8RctC9M/2-asset-rules-and-regulations) card. If the rules here are too complicated or are giving you too much work, you can suggest a new rule and we'll see if we can adapt the importer so that it can understand your asset structure.
-The goal is to make objects more or less automatically!
+Ask a question on [this Trello board](https://trello.com/c/s8RctC9M/2-asset-rules-and-regulations) card.
 
 ## Submitting the asset pack
 
-When you're ready to submit your asset pack (free or paid), compress the folder containing the `.gdo` or the other folders of your pack, then send it to GDevelop by filling the application form with the button below:
+When you're ready to submit your asset pack (free or paid), compress the folder containing the `.gdo` file exported from GDevelop, along with your `previewImages` folder, your license and, if any, your `Audio` and `Font` folders. Then send it to GDevelop by filling the application form with the button below:
 
 [Send my asset pack on the GDevelop's store](https://forms.gle/F1qU2V3MwZ91zqRn9){ .md-button .md-button--primary }
