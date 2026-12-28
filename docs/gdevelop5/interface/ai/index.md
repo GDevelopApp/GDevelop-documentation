@@ -75,18 +75,30 @@ You can pick a **reasoning level** for the AI, next to the message box. A higher
 
 Start with Medium for everyday tasks, and raise the level only when a request is large or the AI is struggling to get something right.
 
-## "Auto edit": chatting safely or letting the AI build
+## Choosing what the AI can do without asking
 
-Next to the message box you'll find an **Auto edit** switch:
+Next to the message box, a menu lets you choose how much freedom the AI has. The choice is remembered for each game:
 
-- **Auto edit on** (the default): the AI applies changes to your project directly as it works. This is the best setting when you want it to build something for you.
-- **Auto edit off**: the AI can still read your project, answer and suggest, but it will **ask for your confirmation before each change**. This is perfect for brainstorming, planning, or asking questions when you don't want to risk any modification to your game.
+- **Ask**: the AI can read your project, answer and suggest, but it asks for your confirmation before each change to your game. This is perfect for brainstorming, planning, or asking questions when you don't want to risk any modification.
+- **Auto edit**: the AI applies changes to your project directly as it works, and asks before publishing or deleting something online. This is the best setting when you want it to build something for you.
+- **Allow all**: the AI also publishes and deletes online without asking.
 
-When Auto edit is off and the AI wants to make a change, it shows a short prompt with the change it intends to make. You can choose **Yes, just this change**, **Yes, and enable auto-edit** (to stop being asked for the rest of the conversation), or **No**.
+In every mode, the AI asks before using your credits or losing unsaved changes.
+
+With **Ask**, the AI shows the change it intends to make. You can choose **Apply**, **Always apply** (to switch to **Auto edit**), or **Don't apply**.
 
 !!! tip
 
-    Turn Auto edit **off** while you're still figuring out *what* you want. Once you and the AI agree on a plan, turn it **on** and let it build. This avoids unwanted changes and saves credits.
+    Use **Ask** while you're still figuring out *what* you want. Once you and the AI agree on a plan, switch to **Auto edit** and let it build. This avoids unwanted changes and saves credits.
+
+## Using the online services of your game
+
+The AI can also use the GDevelop online services for your games, when you're logged in. For example, you can ask it to:
+
+- Create a [leaderboard](/gdevelop5/interface/games-dashboard/leaderboard-administration/) for your game,
+- Summarize the [feedback of your players](/gdevelop5/interface/games-dashboard/player-feedback/), then fix the most reported problem,
+- Look at the [analytics](/gdevelop5/interface/games-dashboard/game-analytics/) and suggest what to improve,
+- Build the game for the web and publish it on [gd.games](/gdevelop5/publishing/web/).
 
 ## Restoring your project to an earlier point
 
@@ -101,6 +113,7 @@ If you're working on a **local project** (saved on your computer) rather than a 
 ## Pausing and starting fresh
 
 - **Stop**: if the AI starts going off-track, click **Stop** to pause it. It will wait for your next message instead of continuing.
+- **Summarize now**: long chats are summarized automatically so that the AI can keep going. You can also do it yourself from the usage indicator near the message box, for example after finishing a step.
 - **New chat**: when you've finished a task, start a new conversation. This keeps each chat focused on one topic and helps the AI avoid confusing it with unrelated details.
 
 Your previous conversations are kept in the **chat history**, with the chats of the currently opened project listed first. From there you can reopen an earlier chat to continue it, or **rename**, **archive** and **delete** chats to keep your history tidy.
@@ -115,7 +128,7 @@ Your remaining AI usage is shown as a **percentage** near the message box (for e
 
 !!! tip
 
-    Keeping **Auto edit off** while you plan, and only switching it on to build an agreed-upon plan, is the best way to make your weekly usage go further.
+    Choosing **Ask** while you plan, and only switching to **Auto edit** to build an agreed-upon plan, is the best way to make your weekly usage go further.
 
 **Getting more AI usage**
 
@@ -134,7 +147,7 @@ If you've used up your allowance, you can:
 ## Good practices
 
 - **Be specific:** describe *what* you want and *how* it should behave, as if explaining your idea to a developer who has never seen your game. Give concrete values, and say what you *do* and *do not* want changed.
-- **Plan before you build:** with Auto edit off, discuss the mechanic and let the AI propose an approach. Once it clearly understands your goal, switch Auto edit on to build it.
+- **Plan before you build:** with **Ask**, discuss the mechanic and let the AI propose an approach. Once it clearly understands your goal, switch to **Auto edit** to build it.
 - **One chat per task:** start a new conversation for each new feature to keep things focused.
 - **Keep an eye on the work:** watch the steps and the plan. If something looks wrong, stop the AI and rephrase.
 - **Expect variation:** results can differ between attempts. Rephrasing often helps — and noting down prompts that worked well will sharpen your own process.
@@ -149,7 +162,7 @@ GDevelop AI is built on general-purpose Large Language Models (LLMs), which can 
 
 **GDevelop AI is not trained on your account's files or your individual projects.** Local and cloud projects are only accessible to the AI while you're actively using it in a conversation. Cloud projects are stored separately from the GDevelop AI infrastructure, which prevents access to them without your request.
 
-The AI also has **no access** to personal details such as your username, profile information, leaderboards, or analytics. It cannot browse the internet.
+To answer requests about your games or your account, the AI can read data from the GDevelop online services, such as your profile, leaderboards, player feedback and analytics. It cannot browse the internet.
 
 **In all cases, your private data is never used to improve the AI.**
 

@@ -45,6 +45,16 @@ Then start your agent (or reload its MCP servers). Ask it something like *"What'
 
     Writing events, and finding assets or extensions, use the GDevelop online services: stay **logged in** to your GDevelop account in the editor. The agent's own AI usage is billed by the provider of the agent (Anthropic, OpenAI, Google...), not by GDevelop.
 
+## Using the online services
+
+When you're logged in to GDevelop, the agent can also use the online services for your games: create leaderboards, read the analytics or the feedback of players, build the game for the web, publish it on gd.games...
+
+!!! warning
+
+    GDevelop doesn't ask for a confirmation before an external agent publishes something, deletes something online or uses your credits: this is up to the agent. Keep the confirmations of your agent enabled for these actions.
+
+An agent can also hand over a task to [GDevelop AI](/gdevelop5/interface/ai/). This uses the AI usage of your GDevelop account, so ask for it explicitly if you want it.
+
 ## Good practices
 
 The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to any agent: be specific, plan before building, and check what the agent does. Also:

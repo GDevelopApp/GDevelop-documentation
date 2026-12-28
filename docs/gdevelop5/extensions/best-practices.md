@@ -94,6 +94,10 @@ For the extension long description, Markdown syntax can be used.
 
 An extension should have tags describing what it does. For example, an extension that changes the color of a single pixel of a sprite could have as tags `pixel, color, sprite`
 .
+### Add search phrases
+
+Extensions, custom behaviors and custom objects can have search phrases, to be found by users who don't know their name. Write them in the words of a game creator describing what they need. For example, "minimap in a corner of the screen" or "radar on the HUD" for a minimap.
+
 ### Link a documentation
 
 Extensions are usually documented thanks to their actions, conditions and expressions descriptions. Sometimes, users need to understand more general concepts to be able to use the extension. In this case, you can add a comment with the content of the documentation to your extension submission. The [marching squares](/gdevelop5/extensions/marching-squares/details) extension is a good example of an extension that would be hard to understand without a documentation.

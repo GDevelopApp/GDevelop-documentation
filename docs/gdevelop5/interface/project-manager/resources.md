@@ -28,6 +28,14 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
+### Browsing resources by folder
+
+Use the buttons next to the search bar to switch between the **list view** and the **folder view**. The folder view shows the resources in the same folders as their files, which makes it easier to find your way in a project with many images or sounds.
+
+### Finding where a resource is used
+
+When a resource is selected, the properties panel shows the **usages of this resource**: the objects and events using it, as well as other places like layer effects or the loading screen. Check it before replacing or removing a resource.
+
 ### Editing the file path
 
 **File path** is the location where the resource is located on your computer.

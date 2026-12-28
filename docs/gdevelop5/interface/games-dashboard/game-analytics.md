@@ -12,16 +12,14 @@ Find the game you'd like to access on GDevelop home and click "Manage". Under th
 
 ## Interpreting game analytics
 
-The Game Analytics section provides the following metrics and indicators:
+The Game Analytics section helps you answer these questions:
 
-![Game-Analytics](Game-Analytics.png)
-
-* **1) Number of sessions:** Number of people who launched the game. Viewers are considered players when they stayed at least 60 seconds including loading screens.
-* **2) Bounce rate:** Percentage of people who leave before 60 seconds including loading screens.
-* **3) Average minutes per player:** Time spent by each player engaged with a game. The graphs show how this average stayed true across time.
-* **4) Number of players with more than X minutes:** Average of players still active after 15 minutes. This graph shows how long players stay in the game after X minutes. It helps to see if the players quit quickly or keep playing for a while.
-* **5) Percentage of players with more than X minutes:** Shows how long players stay in the game over time. The percentages are showing people playing for more than 3, 5, 10, and 15 minutes based on the best day. A higher value means better player retention on the day. This helps you understand when players are most engaged — and when they drop off quickly.
-
+* **How many people play?** See the number of **players** and of **new players**, compared to the previous period. If ads are enabled on gd.games, the **ad earnings** are also displayed.
+* **Do they like the beginning?** **Left in the first minute** is the share of players who left before 60 seconds, so lower is better. If it's high, look at the **average web loading time** first, then make the start of the game quicker to understand.
+* **How long do they stay?** Look at the **average play time**, and at the share of players still playing after each duration. A sudden drop can reveal a level that is too hard or a lack of content.
+* **Do they come back?** **Player retention** is the share of new players who played again in the days after their first one. It's only shown when the game has enough new players.
+* **Who are they?** See the **devices**, the **countries**, and the apps and websites **where players play**. For example, if most players are on phones, make sure that your touch controls are comfortable.
+* **Did the last update help?** Compare the **versions** of your game.
 
 !!! note
 
