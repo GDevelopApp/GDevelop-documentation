@@ -108,6 +108,10 @@
     {
       "date": "2026-09-19",
       "summary": "Improved object-picking docs: documented how conditions comparing two objects filter picked instances, including the asymmetric behavior of inverted conditions (only the first object is filtered)"
+    },
+    {
+      "date": "2026-12-23",
+      "summary": "Improved dialogue tree docs: fixed garbled option syntax and invalid unquoted text values in Yarn examples, explained option grouping/indentation pitfalls, visited(), wait requirement, and saving dialogue state"
     }
   ]
 }

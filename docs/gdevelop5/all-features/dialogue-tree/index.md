@@ -69,6 +69,8 @@ An example of that in the demo project is the way the animated avatar is changed
 
     If you are using the extension's built in scrolling functionality, you can insert pauses between text/other commands with the built in <<wait 1000>> command. 1000 in this case is equal to 1 second, but can be anything you choose. <<wait 500>> will for example pause the text scrolling for half a second, then continue. If you have another command after it, it won't get triggered before that half second is over. So wait can be used to insert pauses between a chain of custom commands too - similar to rpg maker :)
 
+    The `wait` command only works if your events contain at least one "Command is called" condition, which is checked while the dialogue is running.
+
 Apart of the commands you can set up for yourself, and the ones built into the extension, yarn's parser library - bondagejs comes with a few very cool built in ones that can be used to store information and use it to conditionally show text to the user.
 So lets say your player visits a dialogue branch of an item once and has read it. Then having that information, the player starts a conversation with a npc.
 
@@ -76,21 +78,19 @@ This lets you tell Yarn that if the player has seen that item, the npc will say 
 
 ![](/gdevelop5/all-features/ifelsecommandsyarn.png)
 
-(1) **<<set $myYarnVariable to aValue>>** will tell yarn to store your value in $myYarnVariable. You can put that after the player reads that the item has been seen or taken or whatever the story requires.
+(1) `<<set $myYarnVariable to "aValue">>` will tell yarn to store your value in $myYarnVariable. You can put that after the player reads that the item has been seen or taken or whatever the story requires.
 
-(2)  **<<if $myYarnVariable == aValue>>**
+(2) Check the value later with an `if` block:
 
-_blah blah blah_
-
-** <<elseif $myYarnVariable == anotherValue>> **
-
-_more blah_
-
-** <<else>>**
-
-_other blah_
-
-**<<endif>>**
+```
+<<if $myYarnVariable == "aValue">>
+blah blah blah
+<<elseif $myYarnVariable == "anotherValue">>
+more blah
+<<else>>
+other blah
+<<endif>>
+```
 
 - will tell yarn to check **<<if $myYarnVariable** is equal to aValue, if so, _blah blah blah_ will be shown
 
@@ -98,39 +98,43 @@ _other blah_
 
 - if all fails, the  **<<else>>** will trigger  _other blah_ to happen. The **<<elseif ...>>** and **<<else>>** are optional. Don't forget to close it with the **<<endif>>**
 
-!!! note
+!!! warning
 
+    Text values must be written between double quotes. Numbers, `true` and `false` are written without quotes. Forgetting the quotes around a text is a syntax error that prevents the dialogue from running properly.
 
-    __Example:__
+__Example:__
 
-    You found a weird rock **<<set $hasRandomRock to true>>**
+```
+You found a weird rock
+<<set $hasRandomRock to true>>
+```
 
+__Example at another node tree:__
 
+```
+There is a strange well. Peering down, you can only see darkness...
+<<if $hasRandomRock == true>>
+Would you like to throw the weird rock you found in the well?
+[[yes do it|putRockNode]]
+[[I rather not|otherNode]]
+<<endif>>
+```
 
-!!! note
+You can also check if the player already went through a node, without having to set a variable, using `visited` with the title of this other node:
 
-
-    __Example at another node tree:__
-
-    There is a strange well.  Peering down, you can only see darkness...
-
-    **<<if $hasRandomRock == true>>**
-
-    Would you like throw the weird rock you found in the well?
-
-    \[putRockNode\](/yes do it)
-
-     \[otherNode\](/I rather not)
-
-    **<<endif>>**
-
-
+```
+<<if visited("StrangeWell")>>
+So, you have seen the old well?
+<<else>>
+There is a strange well in the forest, you should have a look.
+<<endif>>
+```
 
 Don't forget that you can put anything inside this **<<if ...>>**...**<<endif>>**  block -  be it other commands or dialogue choices leading to other branches.
 
 !!! note
 
-    The dialogue tree extension stores all the $variables the player sets while playing the game and also comes with expressions/actions to get/set them - in case you want to store  them when the game is saved by the player and be able to reload them.
+    The dialogue tree extension stores all the $variables the player sets while playing the game. You can read, compare and change them from the events: write their name **without the $** (for example, `"hasRandomRock"`). See [Saving the dialogue progress](#saving-the-dialogue-progress) to include them in your game saves.
 
 
 ### 3. Option line type
@@ -160,14 +164,15 @@ This will simply tell yarn to continue to that node, without any user input. Use
 
      Avoid using options that contain a link to a non existent node or no link at all. That may cause the extension to crash your game
 
-**Gotchas to watch out for:
-**
-If you try to do conditional options like this:
+**Gotchas to watch out for:**
+
+Options are only displayed together when they directly follow each other. An option that is alone is followed immediately, without asking the player. So if you try to do conditional options like this:
+
 ```
 Ok kids we're gonna go with...
-[NotSure](/Actually, I'm not sure yet...)
+[[Actually, I'm not sure yet...|NotSure]]
 <<if $robot_head_0_done == 1>>
-    [PickRobotMascot0](/Frog Head)
+[[Frog Head|PickRobotMascot0]]
 <<endif>>
 ```
 
@@ -177,24 +182,29 @@ The correct way to do this would be:
 ```
 Ok kids we're gonna go with...
 <<if $robot_head_0_done == 1>>
-    [NotSure](/Actually, I'm not sure yet...)
-    [PickRobotMascot0](/Frog Head)
+[[Actually, I'm not sure yet...|NotSure]]
+[[Frog Head|PickRobotMascot0]]
 <<else>>
-    [NotSure](/Actually, I'm not sure yet...)
-    [PickBirdMascot0](/Bird Head)
+[[Actually, I'm not sure yet...|NotSure]]
+[[Bird Head|PickBirdMascot0]]
 <<endif>>
 ```
 
 If you want to just send the player to another node (PickRobotMascot0) without displaying any options when the if statement is true, you can do:
+
 ```
 Ok kids we're gonna go with...
 <<if $robot_head_0_done == 1>>
-    [PickRobotMascot0](/Frog)
+[[PickRobotMascot0]]
 <<else>>
-    [NotSure](/Actually, I'm not sure yet...)
-    [PickBirdMascot0](/Bird Head)
+[[Actually, I'm not sure yet...|NotSure]]
+[[Bird Head|PickBirdMascot0]]
 <<endif>>
 ```
+
+!!! warning
+
+    Do not indent the options, even inside an `if` block. The spaces before an option are read as a line of text, which separates the options from each other: the player is then sent to the first one instead of being able to choose.
 
 ----
 
@@ -237,6 +247,12 @@ The demo does not use the entire capability of the extension and is aiming to pr
 - Set when a dialogue gets triggered - using the "Start Dialogue from branch..." action, and passing as a parameter the name of the node title where it will start from. That is typically the  root of a tree. In my example the npc object's dialogueBranch variable is used. That makes it easy to make many npcs and just change that in their properties
 - Tell the game engine how you want the dialogue data to be displayed to the player and used by the engine - for each of the three types
 - Set reusable commands to be triggered by Yarn - such as changing of avatars, playing of sound effects and any other game events to help tell your story.
+
+### Saving the dialogue progress
+
+Use the "Save dialogue state" action to store the dialogue $variables and the list of visited branches in a variable, which you can then [save in the storage](/gdevelop5/all-features/storage) with the rest of the player's progress. Use "Load dialogue state" to restore it, and "Clear dialogue state" when the player starts a new game.
+
+The line being displayed is not part of this state. If the player can save in the middle of a conversation, also store the title of the current branch and start the dialogue again from this branch after loading.
 
 # Examples
 
