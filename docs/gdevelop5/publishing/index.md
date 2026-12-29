@@ -34,6 +34,7 @@ You can customize the link to your game, activate feedback, and benefit from the
 
 ### Publish manually
 
+
 These export options will require some manual work on your part and are intended for advanced users:
 
  * **[Web](/gdevelop5/publishing/html5_game_in_a_local_folder):** This option is the same as in the prior category.
