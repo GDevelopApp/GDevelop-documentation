@@ -30,13 +30,13 @@ You can then click on **Package**. The game will be exported to a Cordova projec
 
 Building for Android or iOS with Cordova requires you to install specific tools on your system.
 
-Ensure you checkout the latest documentation of Cordova to know exactly what needs to be installed: [Cordova required tools](https://cordova.apache.org/docs/en/11.x/guide/platforms/android/#the-required-software-&-tools)
+Ensure you check out the latest documentation of Cordova to know exactly what needs to be installed: [Cordova Android requirements](https://cordova.apache.org/docs/en/latest/guide/platforms/android/) and [Cordova iOS requirements](https://cordova.apache.org/docs/en/latest/guide/platforms/ios/).
 
 Here is a summary:
 
 ### iOS/iPhone
 
-you need **macOS with XCode** installed.
+You need **macOS with Xcode** installed (App Store Connect requires Xcode 26 or later). If you don't have a Mac, you can use GDevelop's [cloud iOS build](/gdevelop5/publishing/ios), run Cordova builds on macOS CI runners (such as GitHub Actions, free for public repositories), or rent a cloud Mac for interactive Xcode work.
 
 ### Android
 
@@ -87,7 +87,7 @@ You can also open Android Studio and open the project (choose the `platforms/and
 ## Testing on iOS
 
 - You can list iOS simulators installed on your Mac with `cordova emulate ios --list`.
-- You can run the app on a specific simulator using `target`: `cordova run ios --target="iPhone-8"`.
+- You can run the app on a specific simulator from that list using `target`, for example: `cordova run ios --target="iPhone-16"`.
 
 - To test on an iOS device, it's recommended to launch XCode and open your project (`open platforms/ios/YourProject.xcworkspace`). You'll need to set up a "Development Team" and choose your device. This is because each device must be added to your "Development Team" before it can run development applications.
 
@@ -109,7 +109,7 @@ When you have a signed release APK or Android App Bundle, you can upload it to t
 
 ### iOS
 
-For iOS, it's recommended to open the project (workspace) in XCode and to use the menu **Project > Archive**.
+For iOS, it's recommended to open the project (workspace) in Xcode and to use the menu **Product > Archive**.
 
 Note that you might have to change the code signing in the **Build Settings**:
 ![](/gdevelop5/publishing/android_and_ios_with_cordova/pasted/20210117-172321.png)
@@ -118,7 +118,7 @@ Once Code Signing is set up (XCode should guide you if there are errors) and the
 
 ![](/gdevelop5/publishing/android_and_ios_with_cordova/pasted/20210117-172518.png)
 
-Follow the process to get your app uploaded and then go on [iTunes Connect](https://itunesconnect.apple.com/login) to fill in the descriptions, add optional testers with TestFlight, and submit your app for review by Apple.
+Follow the process to get your app uploaded and then go to [App Store Connect](https://appstoreconnect.apple.com/) to fill in the descriptions, add optional testers with TestFlight, and submit your app for review by Apple.
 
 ## Export to other platforms (Web, Windows, macOS, Linux)
 
