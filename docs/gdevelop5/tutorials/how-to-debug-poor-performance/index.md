@@ -29,6 +29,14 @@ The effect is not visible in the editor: launch a preview to try it.
 
     This only helps when the **rendering** is slow. If the time is spent in events or physics, use the profiler to find what to optimize.
 
+### Adapt the graphics quality to the device
+
+GDevelop estimates the **graphics quality** (low, medium or high) suited to the device, and lowers it if the game is too slow. It's used by directional lights with the **Automatic** shadow quality, and you can use it in your events: with the condition **Graphics quality is at least**, enable expensive effects or show decorations only on devices powerful enough.
+
+!!! warning
+
+    The graphics quality can change during the game. Use it only for how the game looks, not for its rules: a wall or an enemy must not disappear on slower devices.
+
 ### Let the player choose the quality
 
 If your game has a settings menu, you may want to let the player choose. Give the same value to the **minimum resolution** and to the **maximum resolution** of the effect and the resolution becomes fixed. Do this during the game with the **Effect property (number)** action, [as for any layer effect](/gdevelop5/interface/scene-editor/layer-effects/#changing-effect-parameters-during-the-game). For example:
@@ -38,6 +46,8 @@ If your game has a settings menu, you may want to let the player choose. Give th
 - "Automatic" quality: 50 for the minimum and 100 for the maximum.
 
 In the same menu, you can also disable the most expensive effects, like ambient occlusion, for the "Low" quality.
+
+Use the **Graphics quality** action to apply the choice of the player to automatic shadows and to the events checking the graphics quality. Set it to `"auto"` to let GDevelop adapt it again.
 
 ## FPS counter
 

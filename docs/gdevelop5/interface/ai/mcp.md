@@ -45,6 +45,31 @@ Then start your agent (or reload its MCP servers). Ask it something like *"What'
 
     Writing events, and finding assets or extensions, use the GDevelop online services: stay **logged in** to your GDevelop account in the editor. The agent's own AI usage is billed by the provider of the agent (Anthropic, OpenAI, Google...), not by GDevelop.
 
+## Managing your games online
+
+The agent can also use the GDevelop online services with your account: create a leaderboard, read the feedback of your players or the analytics of your game, build the game and publish it on gd.games. For example, ask it to *"Summarize the latest feedback of my players and fix the most reported bug"*.
+
+!!! warning
+
+    GDevelop doesn't ask you to confirm what an external agent does: this is the role of the agent. Check the permissions given to the agent in its own settings before letting it publish, delete something or use your credits.
+
+### Use a personal access token
+
+An agent connected to the editor uses the account you're logged in with. For an agent running GDevelop without a window (in a terminal, on a server) or for a script calling the GDevelop API, create a **personal access token** instead of sharing your password:
+
+1. Open your [profile](/gdevelop5/interface/profile) and click on **Manage tokens**.
+2. Create a token, with a name to remember where it's used.
+3. Choose its access: **Read only** to see your games and their analytics, **Read and write** to also change and publish them, or **Full access** to also delete things and spend your credits.
+4. Choose when it expires, then copy the token: it's shown only once.
+
+Give the token to GDevelop with the `GDEVELOP_ACCESS_TOKEN` environment variable:
+
+```bash
+GDEVELOP_ACCESS_TOKEN=<token> gdevelop --mcp game.json
+```
+
+Use a different token for each tool, with only the access it needs. This way, you can revoke one without breaking the others.
+
 ## Good practices
 
 The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to any agent: be specific, plan before building, and check what the agent does. Also:
@@ -58,6 +83,8 @@ The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to
 The connection is only possible from programs running on **your computer**, and only with the **access key** shown in the configuration. Anyone with this key can edit the projects opened in GDevelop: don't share it, and don't commit it in a public repository.
 
 If you think the access key was shared by mistake, open the setup window again (**Preferences** > **Ask AI** > **Set up**) and click on **Reset the access key**. The agents set up with the old key are disconnected: set them up again with the new configuration.
+
+Personal access tokens give access to your account: keep them secret too. If one was shared by mistake, click on **Revoke** in the list of your tokens.
 
 To stop agents from connecting, turn off **Let AI agents connect to the editor and edit the opened project**.
 

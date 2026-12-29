@@ -44,6 +44,10 @@ Profiles have different properties:
 
 GDevelop does not host or control profile pictures. Instead, it obtains your profile picture from [Gravatar](https://gravatar.com). If you have or create a [Gravatar](https://gravatar.com) account, you can link a new profile picture to the email address you used to register your GDevelop account. This will automatically change your profile picture in GDevelop as well.
 
+### Connecting tools with personal access tokens
+
+Click on **Manage tokens** in your profile to connect an external AI agent or a script to your account without sharing your password. See [how to use a personal access token](/gdevelop5/interface/ai/mcp/#use-a-personal-access-token).
+
 ## Subscription
 
 ### Get a subscription
