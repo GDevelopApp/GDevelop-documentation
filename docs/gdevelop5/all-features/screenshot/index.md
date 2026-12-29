@@ -5,7 +5,9 @@ title: Screenshot extension
 
 This extension lets you save a screenshot of the running game in a specified folder.
 
-Note: As of GDevelop 5.0.0-beta92 the screenshot action is no longer an extension. Just add an action and search for `screenshot` or go to `Other Actions`/`Screenshot`/`Take screenshot`.
+!!! note
+
+    This works only for games running on Windows, Linux and macOS. On mobile and web games, the action does nothing.
 
 ### Actions
 
@@ -17,9 +19,9 @@ Use this action to save a screenshot of everything which is currently drawn on t
 
 **Save path**: The file path where the screenshot should be saved.
 
-The save path needs to be an absolute path on the file system (Like "C:\MyFolder\MyScreenshot.png" on Windows)'
+The save path needs to be an absolute path on the file system (Like "C:\MyFolder\MyScreenshot.png" on Windows).
 
-Relative paths are not supported.
+Relative paths are not supported. The folder must already exist: if needed, create it first with the [file system](/gdevelop5/all-features/filesystem) actions. If a file with the same name already exists, it is replaced, so use a different name for each screenshot if you want to keep them all.
 
 !!! note
 
@@ -29,9 +31,11 @@ Relative paths are not supported.
 
 This path:
 
-``` <FileSystem::PicturesPath>() + <FileSystem::PathDelimiter>() + "my_screenshot.png" ```
+```
+FileSystem::PicturesPath() + FileSystem::PathDelimiter() + "my_screenshot.png"
+```
 
-This will save the screenshot to the *Pictures* folder on Windows, Linux and MacOS.
+will save the screenshot to the *Pictures* folder on Windows, Linux and MacOS.
 
 ## Reference
 

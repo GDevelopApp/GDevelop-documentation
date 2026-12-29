@@ -45,6 +45,8 @@ Actions that take longer than a few milliseconds to execute will freeze the whol
 
 To avoid these freezes, GDevelop supports asynchronous execution of specific actions. If you choose the "async" version of the action, the operation will be delegated to a background task that runs in parallel to the game loop. After executing an asynchronous action, GDevelop will immediately execute the next event in the event sheet without waiting for the action to finish.
 
+If the actions that follow need the result (for example, using a text just loaded from a file), right-click the action and choose **Toggle Wait the Action to End**. The actions and sub-events after it will then only run once the file operation is done, without freezing the game. Read more about this in [asynchronous events](/gdevelop5/events/async).
+
 To get notified about the status of the background task, the asynchronous actions have an optional result variable. This variable will be updated with the result of the operation, at the moment the background task has finished.
 
 By checking its value, you get to know when precisely the operation has finished and with which result:
@@ -64,133 +66,168 @@ It is up to the game developer to decide which variant of the action is suitable
 ## Conditions
 ####  File or directory exists
 This condition checks if the given file or directory exists on the file system.
-== Parameters ==
-** Path to file or directory: ** The absolute path to the file or directory which shall be checked.
+
+**Parameters**
+
+**Path to file or directory:** The absolute path to the file or directory which shall be checked.
 
 ## Actions
 ####  Create a directory
 This action creates a new folder at the given file path.
-== Parameters ==
-** Directory: ** The absolute file path to the directory which should be created.
+
+**Parameters**
+
+**Directory:** The absolute file path to the directory which should be created.
 It is advised to use the expressions for special folders (see below), to keep you game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
+
+!!! tip
+
+    Files can only be saved in a folder that already exists. Before saving in your own sub-folder, use the inverted **File or directory exists** condition to check if the folder is missing, and create it if needed.
 
 ---
 
 ####  Save a text into a file
 This action saves the given text (string) into a file on the file system __synchronously__.
-== Parameters ==
-** String (text): ** The text that will be saved to the file.
 
-** Save path: ** The path on the file system where the file should be saved.
+**Parameters**
+
+**String (text):** The text that will be saved to the file.
+
+**Save path:** The path on the file system where the file should be saved.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
 
 ---
 
 ####  Save a text into a file (async)
 This action saves the given text (string) into a file on the file system __asynchronously__.
-== Parameters ==
-** String (text): ** The text that will be saved to the file.
 
-** Save path: ** The path on the file system where the file should be saved.
+**Parameters**
+
+**String (text):** The text that will be saved to the file.
+
+**Save path:** The path on the file system where the file should be saved.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
 
 ---
 
 ####  Save a scene variable into a JSON file
 This action saves the given scene variable into a file on the file system in JSON format __synchronously__.
-== Parameters ==
-** Scene variable: ** The scene variable to save into the file. This can be a number-, text variable or a structure with children.
 
-** Save path: ** The path on the file system where the file should be saved.
+**Parameters**
+
+**Scene variable:** The scene variable to save into the file. This can be a number-, text variable or a structure with children.
+
+**Save path:** The path on the file system where the file should be saved.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
 
 ---
 
 ####  Save a scene variable into a JSON file (async)
 This action saves the given scene variable into a file on the file system in JSON format __asynchronously__.
-== Parameters ==
-** Scene variable: ** The scene variable to save into the file. This can be a number-, text variable or a structure with children.
 
-** Save path: ** The path on the file system where the file should be saved.
+**Parameters**
+
+**Scene variable:** The scene variable to save into the file. This can be a number-, text variable or a structure with children.
+
+**Save path:** The path on the file system where the file should be saved.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
 
 ---
 
-####  Load a text from a JSON file
+####  Load a scene variable from a JSON file
 This action loads the JSON formatted text from a file and converts it into a scene variable structure. __synchronously__.
-== Parameters ==
-** Scene variable: ** The name of the scene variable to which the loaded structure will be added.
 
-** Load path: ** The path on the file system where the file should be saved.
+**Parameters**
+
+**Scene variable:** The scene variable in which the loaded content will be stored. If it is a structure or an array, its previous children are replaced.
+
+**Load path:** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
 
 ---
 
-####  Load a text from a JSON file (async)
+####  Load a scene variable from a JSON file (async)
 This action loads the JSON formatted text from a file and converts it into a scene variable structure. __asynchronously__.
-== Parameters ==
-** Scene variable: ** The name of the scene variable to which the loaded structure will be added.
 
-** Load path: ** The path on the file system where the file should be saved.
+**Parameters**
+
+**Scene variable:** The scene variable in which the loaded content will be stored. If it is a structure or an array, its previous children are replaced.
+
+**Load path:** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
 
 ---
 
 ####  Load a text from a file
 This action loads the text from a file into the given scene variable. __synchronously__.
-== Parameters ==
-** Scene variable: ** The scene variable to store the text.
 
-** Load path: ** The path on the file system where the file is located.
+**Parameters**
+
+**Scene variable:** The scene variable to store the text.
+
+**Load path:** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
 
 ---
 
 ####  Load a text from a file (async)
 This action loads the text from a file into the given scene variable. __asynchronously__.
-== Parameters ==
-** Scene variable: ** The scene variable to store the text.
 
-** Load path: ** The path on the file system where the file is located.
+**Parameters**
+
+**Scene variable:** The scene variable to store the text.
+
+**Load path:** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
 
 ---
 
 ####  Delete a file
 This action deletes the file at the given file path __synchronously__.
-== Parameters ==
-** File path: ** The path on the file system where the file is located.
+
+**Parameters**
+
+**File path:** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
 
 ---
 
-####  Delete a file
+####  Delete a file (async)
 This action deletes the file at the given file path __asynchronously__.
-== Parameters ==
-** File path: ** The path on the file system where the file is located.
+
+**Parameters**
+
+**File path:** The path on the file system where the file is located.
 It is advised to use the expressions for special folders (see below) to keep your game platform independent.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
+**(Optional) Result variable:** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
+
+---
+
+####  Read a directory
+This action lists the files and sub-directories of a folder and stores their names in an array variable. For example, use it to build a "Load game" menu showing every save file, or to find custom levels added by players.
+
+The variable contains only the names, not the full paths. To open one of the files, add the folder path and the path delimiter before its name. If the folder can't be read, the variable is set to the text "error" instead of an array.
 
 ## Expressions
 These expressions return the path to special folders on the users' operating system. If you use these expressions for loading and saving files it will be guaranteed to work on all supported operating systems. (Currently Windows, Linux, and macOS)
@@ -213,9 +250,14 @@ This folder is used for temporary files that your operating system can delete at
 ####  Userdata folder
 This expression returns the operating system independent path to the _UserData_ folder of the user that runs your game.
 This folder is used for storing application settings.
+This is a good place for save files, as players are unlikely to move or delete them by accident.
+####  User's home folder
+This expression returns the operating system independent path to the _home_ folder of the user that runs your game, which contains their personal folders.
 ####  Path delimiter
 This expression returns the operating system independent path delimiter character. ("\" on Windows and "/" on Linux and macOS).
 Use this expression to build cross-platform file paths that can be accessed on all supported operating systems.
+####  Parts of a path
+Other expressions extract the directory, the file name or the extension (including the period, like ".json") from a path. For example, after reading a directory, check the extension of each file to keep only your save files.
 
 ## Example
 In order to save a screenshot to the _Pictures_ directory you could write:
