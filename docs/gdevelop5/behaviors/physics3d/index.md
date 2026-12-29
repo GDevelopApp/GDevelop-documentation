@@ -136,6 +136,10 @@ When a car jumps off from a slope, you may want to give back control to the play
 
 Cars with greater friction can turn at higher speed without slipping. The friction of the ground also matters. For instance, a smaller value can be set for a grass object to make cars slip when they are off the road.
 
+**Steering**
+
+Set a **max cornering force** to turn the wheels less at high speed. The car stays easy to control without having to brake before each curve, like in an arcade racing game. The **steer return speed** makes the wheels straighten progressively when the player releases the controls, for a smoother driving.
+
 !!! tip
 
 	**Gravity scale** and **mass override** also change how cars slip. Make sure you have followed the steps described in the above sections first.
@@ -151,10 +155,18 @@ The **max engine speed** allows to adjust how fast a car can go.
 
 The **max engine torque** allows to climb slopes faster.
 
+The car loses its engine power while it switches gears. Reduce the **gear switch duration** for a more nervous car, and adjust the engine speeds to shift up and down to change when it happens.
+
 !!! tip
 
 	**Friction**, **gravity scale** and **mass override** also change how fast cars move. Make sure you have followed the steps described in the above sections first.
 
+
+### Setup the suspension
+
+- The **suspension frequency** is the stiffness of the suspension: use a small value for a soft off-road car and a greater one for a race car. Increase it too if you increased the gravity scale, otherwise the car stays at the lowest position of its suspension.
+- The **suspension damping** sets how fast the car stops bouncing after a jump.
+- The **suspension travel** is how much wheels can move up and down. Increase it for cars driving on bumpy grounds.
 
 ## Concepts used in Physics
 

@@ -11,6 +11,8 @@ The project manager shows the structure of your entire game.
 
 ![](Project-editor-opened.png)
 
+When your game grows, you can organize scenes, extensions, external events, external layouts and gameplay tests in **folders**: right-click a category and choose **Add a folder**, then drag and drop items in it (or right-click an item and choose **Move to folder**). For example, group the levels of each world together.
+
 You can fold and unfold each category by clicking on the small arrow next to each category.
 
   * **1. Game settings:** This is where you can customize the global settings of the game. For example, the default size of the game window or the package name for Android and iOS. You can see [all settings in "Properties"](/gdevelop5/interface/project-manager/properties). You can also [set the icons for your game](/gdevelop5/interface/project-manager/icons) and [manage the resources](/gdevelop5/interface/project-manager/resources) from the game.
