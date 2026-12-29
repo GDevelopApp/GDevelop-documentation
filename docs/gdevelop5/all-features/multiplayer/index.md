@@ -136,6 +136,8 @@ Instead of showing the full lobbies UI, you can use **Quick join** to instantly 
 Use the condition **Is searching for a lobby to join** to know if the quick join is still in progress, and **Quick join failed to join a lobby** to detect failure (for example to show an error message or open the full lobby screen instead).
 The expression **Quick join failure reason** returns `'FULL'` when all lobbies are full, `'NOT_ENOUGH_PLAYERS'` when the lobby requires more players to start, or `'UNKNOWN'` for other errors.
 
+If joining takes too long, let the player give up: the action **Cancel lobby join** leaves the lobby being joined and hides the loader, so that the player can try again. For example, show a "Cancel" button while **Is searching for a lobby to join** is true, and use this action when it's clicked. It does nothing once the lobby game has started.
+
 ### Letting players join a game in progress
 
 By default, a lobby allows players to join a game in progress. If your game shouldn't support this, you can disable this feature in the lobbies configuration.
@@ -255,6 +257,8 @@ It will result in it being disabled on the other players' games, but still activ
 
     A good example of this is the behavior **SmoothCamera**. If you have a camera that follows the player, you might want to disable the synchronization of this behavior, so that each player has their own camera following their own character.
 
+If a behavior should never be synchronized, you don't need any event: open the behaviors of the object and click on the network icon shown next to the name of the behavior. The icon is displayed on objects that have the **Multiplayer object** behavior. When a behavior is not synchronized, enabling, disabling or changing it does not affect the other players. This is especially useful for behaviors handling the inputs of the player, like keyboard or gamepad mappers.
+
 ### Setting ownership of objects
 
 The main action you will use during your game will be **Change player object ownership**. This action allows you to change the owner of an object, so that the proper player can be in charge of the object.
@@ -358,6 +362,14 @@ If a player is disconnected or close the game, other players will be notified (t
 
 If the host quits the game, the lobby game will be ended for all players.
 Note that each player's scene will keep running unless you use the condition to check for lobby game ending (usually, to redirect to a menu or back to the lobbies).
+
+A short network interruption (a few seconds) does not make a player leave the game: they are only considered as disconnected if their connection does not come back.
+
+### Inactive players
+
+Some players can't be connected directly to each other because of their network, and go through a relay server instead. When one of these players stops using their keyboard, mouse, touchscreen or gamepad for several minutes, a warning is displayed, then they are disconnected from the lobby game. The host is not disconnected if the lobby is configured to end when the host leaves.
+
+If players can stay a long time without playing, for example in a turn-based game, use the action **Inactivity duration before disconnection** to give them more time (up to 30 minutes).
 
 ### Adjusting the synchronization rate
 

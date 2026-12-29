@@ -53,6 +53,8 @@ As characters are pre-rendered, the font color can also not be changed. Though G
 
 If you generate a Bitmap Font with white characters, and you use the tint action to tint the object blue, the text will be displayed with this blue color. If your Bitmap Font is grey, and the tint blue, the colours will be mixed with each other.
 
+The current tint can be read with an expression, for example to apply the same color to another object.
+
 ## Reference
 
 All actions, conditions and expressions are listed in [the bitmap text object reference page](/gdevelop5/all-features/bitmap-text/reference/).

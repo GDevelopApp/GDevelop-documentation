@@ -36,6 +36,10 @@ This action will be launched in every frame. In an event without conditions, the
 
 ### Detect collisions
 
+!!! note
+
+    The **Collision** condition is named **Collision (2D)** in the list of conditions, because it ignores the Z position and the height of 3D objects: a character flying above an enemy is in collision with it. In a 3D game, use the collision conditions of the [Physics 3D behavior](#3d-games-use-the-physics-3d-behavior), or also compare the Z positions of the objects.
+
 Using "Separate objects" is a good way to ensure that your objects can't move into other solid objects. You can pair it with the "**Collision**" condition to both detect a collision and react to it — for example, dealing damage to the player when touching an enemy, then separating them.
 
 **The sequence is important.**

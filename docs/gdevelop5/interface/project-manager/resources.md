@@ -28,6 +28,14 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
+### Browsing resources by folder
+
+Next to the search bar, you can switch between a **list view** and a **folder view**. The folder view groups the resources according to the folders where their files are stored, which is easier to browse when a project has a lot of files. Right-click a folder to delete all the resources it contains at once or, for a project saved on your computer, to open it.
+
+### Finding where a resource is used
+
+When a resource is selected, the properties panel shows where it's used in the project: objects, events, layer effects, project icons, loading screen... You can click on most of them to open the corresponding editor. This is useful to check what will be impacted before replacing or removing a resource.
+
 ### Editing the file path
 
 **File path** is the location where the resource is located on your computer.

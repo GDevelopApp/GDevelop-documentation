@@ -12,16 +12,17 @@ Find the game you'd like to access on GDevelop home and click "Manage". Under th
 
 ## Interpreting game analytics
 
-The Game Analytics section provides the following metrics and indicators:
+Choose a period at the top of the page, from the last 7 days to the last 12 months. The main metrics are compared with the previous period, and some also show the values of an average game and of the best games, so you know what to improve first. Advice adapted to your game is also displayed.
 
-![Game-Analytics](Game-Analytics.png)
+* **Players and new players:** how many people play your game, and how many discover it. A player is counted each day they play.
+* **Came back the next day** and **player retention:** share of the new players who played again in the days after their first day. If it's low, give players a reason to return: saved progress, a leaderboard, new levels...
+* **Left in the first minute:** share of the players who left before 60 seconds, including loading screens (this is also called the "bounce rate"). Lower is better. If it's high, make the game load faster and let players start playing immediately.
+* **How long players stay** and **average play time:** share of the players still playing after each duration, and time spent by a player in a day. A sudden drop can show that a part of the game is too hard or not interesting enough.
+* **Average web loading time:** how long players wait before the game starts in a browser, and how many left before the end of the loading. If it's not measured yet, export your game again.
+* **Ad earnings:** what your game earned with the ads shown on [gd.games](/gdevelop5/publishing/web/).
+* **Devices, where players play, countries and versions:** who your players are. For example, if most of them have a touch screen, make sure that your game is comfortable to play on a phone. Compare the versions to check if an update made players stay longer.
 
-* **1) Number of sessions:** Number of people who launched the game. Viewers are considered players when they stayed at least 60 seconds including loading screens.
-* **2) Bounce rate:** Percentage of people who leave before 60 seconds including loading screens.
-* **3) Average minutes per player:** Time spent by each player engaged with a game. The graphs show how this average stayed true across time.
-* **4) Number of players with more than X minutes:** Average of players still active after 15 minutes. This graph shows how long players stay in the game after X minutes. It helps to see if the players quit quickly or keep playing for a while.
-* **5) Percentage of players with more than X minutes:** Shows how long players stay in the game over time. The percentages are showing people playing for more than 3, 5, 10, and 15 minutes based on the best day. A higher value means better player retention on the day. This helps you understand when players are most engaged — and when they drop off quickly.
-
+Some metrics are only displayed when the game had enough players for them to be meaningful.
 
 !!! note
 
