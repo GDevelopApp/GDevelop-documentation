@@ -28,6 +28,18 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
+### Browsing resources by folder
+
+If the files of your project are organized in folders, switch from the **List view** to the **Folder view** to browse them the same way as on your computer.
+
+### Finding where a resource is used
+
+When a resource is selected, the properties panel lists where it's used: objects, events, effects, project icons... Check it before replacing or removing a resource. Click on an object in this list to go to it.
+
+### Previewing a 3D model
+
+Select a 3D model to see it in the properties panel. You can rotate around it and zoom to inspect it from every side.
+
 ### Editing the file path
 
 **File path** is the location where the resource is located on your computer.

@@ -53,6 +53,12 @@ The model can be set up to react to lighting in different ways through the **Mat
 - **Standard without metalness**: Lighting is enabled, but metalness properties are removed from the material. This often produces better-looking results for most game assets and is the recommended default.
 - **Keep original**: Preserves the original material properties from the GLB file, including metalness and roughness values. Use this if your 3D model was carefully authored with specific material properties.
 
+## Tint and opacity
+
+Change the **tint** of a 3D model with events to multiply its colors by another one: flash an enemy in red when it's hit, give each team its color, or highlight the selected object. A white tint gives the original colors back.
+
+Change its **opacity** to make it fade: a defeated enemy disappearing, a ghost, or a wall hiding the player from the camera. Solid models fade with a fine grain pattern rather than like glass.
+
 ## Shadows
 
 3D models can cast and receive shadows. To display shadows:

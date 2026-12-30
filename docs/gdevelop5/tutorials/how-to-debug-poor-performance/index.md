@@ -39,6 +39,14 @@ If your game has a settings menu, you may want to let the player choose. Give th
 
 In the same menu, you can also disable the most expensive effects, like ambient occlusion, for the "Low" quality.
 
+## Adapt the graphics quality to the device
+
+GDevelop gives each game a **graphics quality**: low, medium or high. It's chosen from the device, then lowered if the game stays too slow. Lights with an **Automatic** shadow quality follow it.
+
+You can use it in your events too: with the condition **Graphics quality is at least**, only enable expensive effects or add decorations, like grass or particles, when the device can handle them. As the quality can change during the game, only use it for how the game looks, never for its rules.
+
+In a settings menu, use the **Graphics quality** action to let the player choose, with "auto" to go back to the automatic quality.
+
 ## FPS counter
 
 Try adding an FPS (frames per second) counter to your game. This will allow you to measure if your optimizations are increasing the performance of your game. You can do this by modifying a text object, and setting it to **"FPS: " + ToString(ceil(1/TimeDelta()))** or:

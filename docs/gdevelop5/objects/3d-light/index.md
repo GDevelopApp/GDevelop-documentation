@@ -24,6 +24,8 @@ Contrary to 3D light objects, light effects don't have a position in the scene, 
 
 By default, a directional light draws shadows only for what the camera sees, up to its **Shadow distance**. Reducing this distance concentrates the shadow map on a smaller area, making shadows sharper. The **Shadow intensity** controls how dark the shadows are, and the **Shadow softness** blurs their edges.
 
+Set the **Shadow quality** to **Automatic** to adapt it to the device: shadows are less precise on phones or when the game is too slow, and distant shadows are only drawn in high quality. See [how to adapt the graphics quality](/gdevelop5/tutorials/how-to-debug-poor-performance/#adapt-the-graphics-quality-to-the-device).
+
 ### Shadows in large outdoor scenes
 
 In an open world or a racing game, a short shadow distance leaves the trees and buildings far away without any shadow, while a long one makes the shadows near the player blurry. Set a **Distant shadows distance** to get both: shadows stay sharp up to the shadow distance, then less precise shadows are used up to this second distance.

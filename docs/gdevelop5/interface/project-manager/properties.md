@@ -27,7 +27,7 @@ It is in these properties, you can find:
 * **Firebase configuration string:** The mandatory authentication key for use with Firebase events. Only required if you're using Firebase in your project. [Read more about Firebase](https://wiki.gdevelop.io/gdevelop5/all-features/firebase/quickstart).
 * **Scenes resources preloading:** Choose if all scenes should preload their resources in background (default), or disable preloading. This setting can be overridden for each scene from the Scene properties.
 * **Resources unloading:** Decide whether the resources of a scene are unloaded when the scene is left. If enabled, they will be loaded again the next time the scene starts.
-
+* **Start in fullscreen on desktop:** Make the game use the whole screen as soon as it's launched on Windows, macOS and Linux.
 
 ## Branding and Loading screen
 
@@ -36,3 +36,11 @@ In the top right corner of the game properties window, you can select **Branding
 To remove both the watermark and GDevelop logo from your game, please [get a subscription](/gdevelop5/interface/profile) to help supporting GDevelop.
 
 ![](/gdevelop5/interface/project-manager/properties/pasted/20230309-200228.png)
+
+### Avoid freezes when a 3D scene starts
+
+The first time 3D objects and effects are displayed, the graphics card has to prepare them, which can freeze the game for a moment. Enable **Warm up scenes before showing them** to do this work while the loading screen is still displayed. This is recommended for most 3D games.
+
+!!! note
+
+    The events of the first frame of the scene are run during the warm up, before the player sees the scene.
