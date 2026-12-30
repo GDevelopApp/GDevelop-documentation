@@ -30,7 +30,7 @@ For security reasons, web browsers don't let websites write any data to the file
 
 - It is only available on Windows, Linux and macOS.
 
-- You can save any kind of data.
+- You can save text and variables (as JSON), and choose where [screenshots](/gdevelop5/all-features/screenshot) are written.
 
 - You are free to choose a folder to save your data.
 
@@ -43,15 +43,20 @@ For security reasons, web browsers don't let websites write any data to the file
 By default, actions get executed synchronously in GDevelop. This means that the game loop waits for each action to finish its execution before it runs the following event.
 Actions that take longer than a few milliseconds to execute will freeze the whole execution of the game until they finish.
 
-To avoid these freezes, GDevelop supports asynchronous execution of specific actions. If you choose the "async" version of the action, the operation will be delegated to a background task that runs in parallel to the game loop. After executing an asynchronous action, GDevelop will immediately execute the next event in the event sheet without waiting for the action to finish.
+To avoid these freezes, use the "(Async)" version of the action: the operation is done in the background while the game keeps running. There are two ways to know when it has finished:
 
-To get notified about the status of the background task, the asynchronous actions have an optional result variable. This variable will be updated with the result of the operation, at the moment the background task has finished.
+- Enable **Wait for the action to end before executing the actions (and subevents) following it** on the action. The next actions and the sub-events will only run once the file operation is done. Read more about this in [asynchronous events](/gdevelop5/events/async).
+- Or give a **result variable** to the action, and check its value in other events.
 
-By checking its value, you get to know when precisely the operation has finished and with which result:
+### Check if an operation succeeded
+
+The result variable is set when the operation has finished:
 
 - **"ok"**: The operation was performed without errors.
 
-- **"error"**: Something went wrong while trying to perform the action.
+- **"error"**: Something went wrong while trying to perform the action. For example, the file does not exist, or the game is not allowed to write in this folder.
+
+It's a good idea to check this variable after saving, so that you can warn the player if their progress could not be written. If you reuse the same variable for several operations, reset it to an empty text before each one so that you don't read the result of the previous operation.
 
 Saving the name of the next level after completing the previous one in a linear puzzle game, need not be done asynchronously.
 
@@ -59,172 +64,49 @@ On the other hand, when trying to add an autosave function to an open-world game
 
 It is up to the game developer to decide which variant of the action is suitable for the individual situation.
 
----
+## Choose where to save files
 
-## Conditions
-####  File or directory exists
-This condition checks if the given file or directory exists on the file system.
-== Parameters ==
-** Path to file or directory: ** The absolute path to the file or directory which shall be checked.
+Paths must be absolute, and they are different on each player's computer. Instead of writing a path like `C:\Users\...` yourself, build it with the expressions giving the special folders of the operating system:
 
-## Actions
-####  Create a directory
-This action creates a new folder at the given file path.
-== Parameters ==
-** Directory: ** The absolute file path to the directory which should be created.
-It is advised to use the expressions for special folders (see below), to keep you game platform independent.
+- `FileSystem::UserdataPath()` is the folder for application settings. It's the best choice for save files and configuration files that players don't need to open.
+- `FileSystem::DocumentsPath()`, `FileSystem::PicturesPath()` and `FileSystem::DesktopPath()` are good for files that players will want to find, like an exported level or a screenshot.
+- `FileSystem::TempPath()` is for temporary files. The operating system can delete them at any time.
+- `FileSystem::ExecutableFolderPath()` is the folder containing the game. Use it to read files shipped next to the game, but avoid saving there: the player may not have the permission to write in it.
 
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
-
----
-
-####  Save a text into a file
-This action saves the given text (string) into a file on the file system __synchronously__.
-== Parameters ==
-** String (text): ** The text that will be saved to the file.
-
-** Save path: ** The path on the file system where the file should be saved.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
-
----
-
-####  Save a text into a file (async)
-This action saves the given text (string) into a file on the file system __asynchronously__.
-== Parameters ==
-** String (text): ** The text that will be saved to the file.
-
-** Save path: ** The path on the file system where the file should be saved.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
-
----
-
-####  Save a scene variable into a JSON file
-This action saves the given scene variable into a file on the file system in JSON format __synchronously__.
-== Parameters ==
-** Scene variable: ** The scene variable to save into the file. This can be a number-, text variable or a structure with children.
-
-** Save path: ** The path on the file system where the file should be saved.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
-
----
-
-####  Save a scene variable into a JSON file (async)
-This action saves the given scene variable into a file on the file system in JSON format __asynchronously__.
-== Parameters ==
-** Scene variable: ** The scene variable to save into the file. This can be a number-, text variable or a structure with children.
-
-** Save path: ** The path on the file system where the file should be saved.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
-
----
-
-####  Load a text from a JSON file
-This action loads the JSON formatted text from a file and converts it into a scene variable structure. __synchronously__.
-== Parameters ==
-** Scene variable: ** The name of the scene variable to which the loaded structure will be added.
-
-** Load path: ** The path on the file system where the file should be saved.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
-
----
-
-####  Load a text from a JSON file (async)
-This action loads the JSON formatted text from a file and converts it into a scene variable structure. __asynchronously__.
-== Parameters ==
-** Scene variable: ** The name of the scene variable to which the loaded structure will be added.
-
-** Load path: ** The path on the file system where the file should be saved.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
-
----
-
-####  Load a text from a file
-This action loads the text from a file into the given scene variable. __synchronously__.
-== Parameters ==
-** Scene variable: ** The scene variable to store the text.
-
-** Load path: ** The path on the file system where the file is located.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
-
----
-
-####  Load a text from a file (async)
-This action loads the text from a file into the given scene variable. __asynchronously__.
-== Parameters ==
-** Scene variable: ** The scene variable to store the text.
-
-** Load path: ** The path on the file system where the file is located.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
-
----
-
-####  Delete a file
-This action deletes the file at the given file path __synchronously__.
-== Parameters ==
-** File path: ** The path on the file system where the file is located.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred.
-
----
-
-####  Delete a file
-This action deletes the file at the given file path __asynchronously__.
-== Parameters ==
-** File path: ** The path on the file system where the file is located.
-It is advised to use the expressions for special folders (see below) to keep your game platform independent.
-
-** (Optional) Result variable: ** Variable to store the result. It can either hold the value 'ok': the task was successful or 'error': an error occurred. The variable will be updated, at the moment the file operation has finished.
-
-## Expressions
-These expressions return the path to special folders on the users' operating system. If you use these expressions for loading and saving files it will be guaranteed to work on all supported operating systems. (Currently Windows, Linux, and macOS)
-!!! tip
-
-    The following gives detailed descriptions of what each of the Filesystem expressions are for. To see the syntax of the expressions refer to the filesystem section of [this article](/gdevelop5/all-features/expressions-reference). It is _strongly recommended_ that you do not manually type any expressions, and instead use the expression builder as [mentioned here](/gdevelop5/all-features/expressions).
-####  Desktop folder
-This expression returns the operating system independent path to the _Desktop_ folder of the user that runs your game.
-####  Documents folder
-This expression returns the operating system independent path to the _Documents_ folder of the user that runs your game.
-This is the standard folder for storing documents.
-####  This games executable folder
-This expression returns the operating system independent path to the folder where your game is being executed from.
-####  Pictures folder
-This expression returns the operating system independent path to the _Pictures_ folder of the user that runs your game.
-This is the standard folder for storing images.
-####  Temp folder
-This expression returns the operating system independent path to the _Temp_ folder of the user that runs your game.
-This folder is used for temporary files that your operating system can delete at any time.
-####  Userdata folder
-This expression returns the operating system independent path to the _UserData_ folder of the user that runs your game.
-This folder is used for storing application settings.
-####  Path delimiter
-This expression returns the operating system independent path delimiter character. ("\" on Windows and "/" on Linux and macOS).
-Use this expression to build cross-platform file paths that can be accessed on all supported operating systems.
-
-## Example
-In order to save a screenshot to the _Pictures_ directory you could write:
+Use `FileSystem::PathDelimiter()` between folders and file names, as the character is not the same on Windows (`\`) as on Linux and macOS (`/`). For example, to save a screenshot in the _Pictures_ folder:
 
 ```
 FileSystem::PicturesPath() + FileSystem::PathDelimiter() + "my_screenshot.png"
 ```
 
-This will work on Windows, Linux, and macOS.
+## Save and load a game
+
+The simplest way to save a game in a file is to put everything to remember in a [structure variable](/gdevelop5/all-features/variables/structures-and-arrays), and to save it with **Save a scene variable into a JSON file**. The whole structure is written, including its children. To restore it:
+
+1. Check that the save file exists with the condition **File or directory exists**. It won't the first time the game is launched.
+2. Use **Load a scene variable from a JSON file**. The content of the variable is replaced by the content of the file.
+
+As players can edit these files, don't trust their content for anything sensitive, like purchases.
+
+For content which is not a variable, like a log or a custom level format, use the actions to save and load a text instead. Saving always replaces the whole file: to add a line to an existing file, load its text first, add the line to it, then save the result.
+
+!!! warning
+
+    Saving a file does not create missing folders. If you save in a sub-folder, use **Create a directory** first.
+
+    When you don't wait for this action to end, it gives an error if the folder already exists or if its parent folder is missing, so check with **File or directory exists** before. When you wait for it to end, missing parent folders are created too and an existing folder is not an error.
+
+## List the files of a folder
+
+**Read a directory** stores the names of all the files and sub-folders of a folder in an array variable. This is useful to show a list of save files, or to let players add their own levels to a folder.
+
+Use a [For each child variable](/gdevelop5/events/foreach-child-variable) event to go through the array. It contains names only, not full paths, so add the folder and the path delimiter before a name to load the file. If the folder can't be read, the variable contains the text `"error"` instead of an array.
+
+You can keep only some files by checking their extension. For example, `FileSystem::ExtensionName(FileName)` gives `".json"` for `level1.json`. Similarly, `FileSystem::FileName` and `FileSystem::DirectoryName` extract the file name and the folder from a full path.
+
+## Delete files
+
+Deleting a file is permanent: it's not moved to the recycle bin of the player. Ask for a confirmation before deleting a save file, and double-check the path. In particular, never give the path of a folder to **Delete a file (Async)**: if you wait for the action to end, the folder and everything inside it are deleted.
 
 ## Reference
 
