@@ -116,6 +116,10 @@ Enter your code and press **Redeem**. It’s then applied in a few seconds to yo
 That’s it, the confirmation of your account will be shown. You’re ready to create incredible games!
 
 
+## Personal access tokens
+
+To connect an external AI agent or a script to your account without sharing your password, create a token with **Manage tokens** in your profile. You choose what each token can do and when it expires, and you can revoke it at any time. [Learn how to use a token with an AI agent](/gdevelop5/interface/ai/mcp/#without-the-editor-window-personal-access-tokens).
+
 ## Contributions
 
 Here is a list of contributions you've made with extensions, examples, and assets that are available in the application. Each contribution is public and visible to the public through GDevelop by clicking on your username.
