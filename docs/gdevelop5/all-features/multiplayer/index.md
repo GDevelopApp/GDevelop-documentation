@@ -334,10 +334,20 @@ The most common case is _when you delete an object as soon as they collide with 
 
 The rule of thumb is as follows: if the collision, or the interaction in general, is important for the game, then you should handle it only on one player's game (or the server), and then synchronize the result to other players.
 
-For instance, when an arrow shot by a player hits another character or an enemy, you should handle the collision either by the player who owns the arrow or by the player who owns the character or enemy:
+For instance, when an arrow shot by player 1 hits the character of player 2, you can either handle the collision player 1 side or player 2 side.
 
-- If you handle the collision on the player who owns the arrow, ensure you use the condition **Player object ownership** to check if the current player owns the arrow. Once it happens, you can delete your arrow, and save the information about the collision in a variable of an object owned by the player. For instance a variable `LastHit` can be set to `Player 2` if the arrow hits player 2, and player 2 can react accordingly when they see this variable being set (change their animation, decrease their health, etc.)
-- If you handle the collision on the player who owns the character or enemy, ensure you use the condition **Player object ownership** to check if the current player owns the character. Once it happens, you can save the information about the collision in a variable of an object owned by the player. For instance a variable `LastHitBy` can be set to `Player 1` if the arrow belonged to player 1, and player 1 can react accordingly when they see this variable being set (and delete the arrow on their side, for instance).
+If you handle the collision on player 1 side who owns the arrow:
+- Ensure you use the condition **Player object ownership** to check that the current player owns the arrow.
+- Delete your arrow (since it's owned by the current player, the multiplayer behavior will delete it on other player side too).
+- Save the information about the collision in a variable of player 1 character for instance `LastHit` can be set to `"Player 2"`
+- The multiplayer behavior will synchronize this value from player 1 side to player 2 side.
+- Once you see this value on player 2 side, you can react accordingly by changing player 2 character animation, decreasing their health, etc.
+
+If you handle the collision on player 2 side who owns the character:
+- Ensure you use the condition **Player object ownership** to check that the current player owns the character.
+- Save the information about the collision in a variable of player 2 character for instance `LastHitBy` can be set to `"Player 1"`.
+- The multiplayer behavior will synchronize this value from player 2 side to player 1 side.
+- Once you see this value on player 1 side, you can react accordingly by deleting the arrow (since it's owned by the current player, the multiplayer behavior will delete it on other player side too).
 
 !!! note
 
