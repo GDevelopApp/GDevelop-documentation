@@ -337,6 +337,7 @@ The rule of thumb is as follows: if the collision, or the interaction in general
 For instance, when an arrow shot by player 1 hits the character of player 2, you can either handle the collision player 1 side or player 2 side.
 
 If you handle the collision on player 1 side who owns the arrow:
+
 - Ensure you use the condition **Player object ownership** to check that the current player owns the arrow.
 - Delete your arrow (since it's owned by the current player, the multiplayer behavior will delete it on other player side too).
 - Save the information about the collision in a variable of player 1 character for instance `LastHit` can be set to `"Player 2"`
@@ -344,6 +345,7 @@ If you handle the collision on player 1 side who owns the arrow:
 - Once you see this value on player 2 side, you can react accordingly by changing player 2 character animation, decreasing their health, etc.
 
 If you handle the collision on player 2 side who owns the character:
+
 - Ensure you use the condition **Player object ownership** to check that the current player owns the character.
 - Save the information about the collision in a variable of player 2 character for instance `LastHitBy` can be set to `"Player 1"`.
 - The multiplayer behavior will synchronize this value from player 2 side to player 1 side.
