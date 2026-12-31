@@ -3,7 +3,7 @@ title: Use Claude Code, Cursor, Codex or other AI agents with GDevelop (MCP)
 ---
 # Use your own AI agent with GDevelop (MCP)
 
-If you already work with an AI agent like **Claude Code**, **Cursor**, **VS Code (Copilot)**, **Codex** or **Gemini CLI**, you can connect it to GDevelop. The agent can then explore and edit the game opened in the editor, with the same tools as [GDevelop AI](/gdevelop5/interface/ai/): creating scenes and objects, placing instances, adding behaviors and variables, writing events, running gameplay tests and saving the project.
+If you already work with an AI agent like **Claude Code**, **Cursor**, **VS Code (Copilot)**, **Codex** or **Gemini CLI**, you can connect it to GDevelop. The agent can then explore and edit the game opened in the editor, with the same tools as [GDevelop AI](/gdevelop5/interface/ai/): creating scenes and objects, placing instances, adding behaviors and variables, writing events, running gameplay tests and saving the project. It can also use the online services of your games, for example to create a leaderboard, read the analytics or build the game.
 
 Every change appears **live in the editor**, as if you made it yourself: you can watch the agent work, check what it did and keep editing alongside it.
 
@@ -45,6 +45,16 @@ Then start your agent (or reload its MCP servers). Ask it something like *"What'
 
     Writing events, and finding assets or extensions, use the GDevelop online services: stay **logged in** to your GDevelop account in the editor. The agent's own AI usage is billed by the provider of the agent (Anthropic, OpenAI, Google...), not by GDevelop.
 
+## Give access to your account with a token
+
+An agent running GDevelop without a window (in a terminal or on a server), or a script calling the GDevelop API, can't log in to your account. Instead of sharing your password, give it a **personal access token**:
+
+1. Open your [profile](/gdevelop5/interface/profile/) and click on **Manage tokens**.
+2. Create a token, choosing the access it gives: **Read only** (see your games, their analytics, feedback and earnings), **Read and write** (also change and publish your games) or **Full access** (also delete things and spend your credits).
+3. Copy the token and follow the instructions shown to use it. It's displayed **only once**.
+
+Create one token per tool, with only the access it needs and an expiry date. If a token leaks or is not used anymore, **revoke** it from the same window.
+
 ## Good practices
 
 The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to any agent: be specific, plan before building, and check what the agent does. Also:
@@ -55,7 +65,7 @@ The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to
 
 ## Security
 
-The connection is only possible from programs running on **your computer**, and only with the **access key** shown in the configuration. Anyone with this key can edit the projects opened in GDevelop: don't share it, and don't commit it in a public repository.
+The connection is only possible from programs running on **your computer**, and only with the **access key** shown in the configuration. Anyone with this key can edit the projects opened in GDevelop: don't share it, and don't commit it in a public repository. The same goes for personal access tokens.
 
 If you think the access key was shared by mistake, open the setup window again (**Preferences** > **Ask AI** > **Set up**) and click on **Reset the access key**. The agents set up with the old key are disconnected: set them up again with the new configuration.
 
