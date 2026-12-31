@@ -136,6 +136,8 @@ Instead of showing the full lobbies UI, you can use **Quick join** to instantly 
 Use the condition **Is searching for a lobby to join** to know if the quick join is still in progress, and **Quick join failed to join a lobby** to detect failure (for example to show an error message or open the full lobby screen instead).
 The expression **Quick join failure reason** returns `'FULL'` when all lobbies are full, `'NOT_ENOUGH_PLAYERS'` when the lobby requires more players to start, or `'UNKNOWN'` for other errors.
 
+If joining takes too long, let the player give up with the action **Cancel lobby join**, for example with a "Cancel" button. They can then try again or go back to the menu.
+
 ### Letting players join a game in progress
 
 By default, a lobby allows players to join a game in progress. If your game shouldn't support this, you can disable this feature in the lobbies configuration.
@@ -181,6 +183,12 @@ When a player wants to leave a game, they can use the action **Leave game lobby*
 
 - trigger the condition **Player has left** for the other players,
 - trigger the condition **Lobby game has just ended** for the player who left.
+
+### Inactive players
+
+A player who doesn't touch anything for several minutes can be disconnected from the game, after a warning. This only concerns players connected through a relay server, which is used when players can't be connected directly to each other.
+
+If players can stay a long time without playing, like in a turn-based game, increase this duration with the action **Inactivity duration before disconnection**.
 
 ## During the game: set up synchronized objects and their owners
 
@@ -248,7 +256,9 @@ By default, all behaviors of an object are synchronized across the network. This
 
 Some behaviors, however, might not need to be synchronized across the network. For instance, if you have a behavior that is very specific to the current player, like a behavior that controls the camera, you might want to disable the synchronization of this behavior.
 
-To do this, you can use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
+To do this, click on the network icon of the behavior in the object editor (it's displayed for objects having the **Multiplayer object** behavior). This is useful for behaviors reacting to the player inputs, like keyboard or gamepad "mappers": deactivate them on the objects owned by other players without affecting anyone else.
+
+You can also do it during the game: use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
 It will result in it being disabled on the other players' games, but still active on the player's game.
 
 !!! note

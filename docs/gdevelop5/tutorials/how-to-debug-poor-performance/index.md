@@ -39,6 +39,19 @@ If your game has a settings menu, you may want to let the player choose. Give th
 
 In the same menu, you can also disable the most expensive effects, like ambient occlusion, for the "Low" quality.
 
+## Adapt the graphics quality to the device
+
+GDevelop evaluates a **graphics quality** (low, medium or high) for the device running the game, and lowers it if the game is too slow. It's used by the directional light when its shadow quality is set to **Automatic**, and by some extensions.
+
+You can use it in your events too:
+
+- With the condition **Graphics quality is at least**, enable expensive effects or show decorative details, like grass or particles, only when the quality is high enough. Don't use it for anything changing the rules of the game, as all players must have the same challenge.
+- With the action **Graphics quality**, let the player choose the quality in the settings menu of your game, or go back to the automatic one.
+
+## Avoid freezes when a 3D scene starts
+
+3D objects and effects must be prepared by the graphics card the first time they are displayed, which can freeze the game for a moment. Enable **Warm up scenes before showing them** in the [loading screen settings](/gdevelop5/interface/project-manager/properties/#branding-and-loading-screen) to do this behind the loading screen. This is recommended for most 3D games.
+
 ## FPS counter
 
 Try adding an FPS (frames per second) counter to your game. This will allow you to measure if your optimizations are increasing the performance of your game. You can do this by modifying a text object, and setting it to **"FPS: " + ToString(ceil(1/TimeDelta()))** or:

@@ -60,6 +60,12 @@ You can choose to have your leaderboard displayed according to either one of the
 
 It can be useful to reset a leaderboard, meaning that all current entries will be deleted and the start date and time of the leaderboard will be set to now. This can prove useful when publishing a new version of your game with increased difficulty makes former scores irrelevant.
 
+### Reset your leaderboard automatically
+
+For a daily challenge, a weekly tournament or monthly seasons, set up an **automatic reset**: every few days, every week or every month, at the time of your choice.
+
+At each reset, the leaderboard starts empty again, giving every player a new chance to reach the top. The scores of finished periods are kept: choose a period above the list of entries to see them, for example to find the winners of last week.
+
 ### Working with variables
 
 ![](/gdevelop5/interface/games-dashboard/leaderboard-administration/pasted/20220412-120924.png)
