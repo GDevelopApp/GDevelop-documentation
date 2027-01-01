@@ -53,6 +53,16 @@ When it builds, the AI can take many concrete actions in your game, such as:
     - Experiments — *"Make the key move away from the player when they try to reach it"*,
     - Learning — by reading the events the AI writes, you can see how a mechanic is actually built.
 
+### Publishing and managing your game
+
+The AI can also use the GDevelop online services for your games. For example, ask it to:
+
+- Build your game for the web, Android, Windows, macOS or Linux, and give you the download links,
+- Check if your game is ready to be published (icons, package name, missing resources...),
+- Set the thumbnail and screenshots of your game page,
+- Create a leaderboard, or summarize the feedback of your players,
+- Explain your analytics — *"Where do my players stop playing?"*.
+
 ## How the AI works on your request
 
 The AI replies within a few seconds, then gets to work. Rather than doing everything in one block, it **breaks your request into smaller pieces of work** and tackles them one after another. You'll see these as short steps in the conversation, for example *"Exploring the game"*, *"Inspecting the game structure"*, *"Editing the game"*, or *"Searching the asset store"*.
@@ -75,18 +85,19 @@ You can pick a **reasoning level** for the AI, next to the message box. A higher
 
 Start with Medium for everyday tasks, and raise the level only when a request is large or the AI is struggling to get something right.
 
-## "Auto edit": chatting safely or letting the AI build
+## Choosing what the AI can do without asking
 
-Next to the message box you'll find an **Auto edit** switch:
+Next to the message box, choose what the AI is allowed to do by itself for this game:
 
-- **Auto edit on** (the default): the AI applies changes to your project directly as it works. This is the best setting when you want it to build something for you.
-- **Auto edit off**: the AI can still read your project, answer and suggest, but it will **ask for your confirmation before each change**. This is perfect for brainstorming, planning, or asking questions when you don't want to risk any modification to your game.
+- **Ask**: the AI can still read your project, answer and suggest, but it will **ask for your confirmation before each change**. This is perfect for brainstorming, planning, or asking questions when you don't want to risk any modification to your game.
+- **Auto edit**: the AI applies changes to your project directly as it works, but asks before publishing or deleting something online. This is the best setting when you want it to build something for you.
+- **Allow all**: the AI also publishes and deletes things online without asking. It still asks before using credits or losing unsaved changes.
 
-When Auto edit is off and the AI wants to make a change, it shows a short prompt with the change it intends to make. You can choose **Yes, just this change**, **Yes, and enable auto-edit** (to stop being asked for the rest of the conversation), or **No**.
+With **Ask**, a short prompt shows the change the AI intends to make. You can choose **Apply**, **Always apply** (to switch to auto edit), or **Don't apply**.
 
 !!! tip
 
-    Turn Auto edit **off** while you're still figuring out *what* you want. Once you and the AI agree on a plan, turn it **on** and let it build. This avoids unwanted changes and saves credits.
+    Use **Ask** while you're still figuring out *what* you want. Once you and the AI agree on a plan, switch to **Auto edit** and let it build. This avoids unwanted changes and saves credits.
 
 ## Restoring your project to an earlier point
 
@@ -102,6 +113,8 @@ If you're working on a **local project** (saved on your computer) rather than a 
 
 - **Stop**: if the AI starts going off-track, click **Stop** to pause it. It will wait for your next message instead of continuing.
 - **New chat**: when you've finished a task, start a new conversation. This keeps each chat focused on one topic and helps the AI avoid confusing it with unrelated details.
+- **Several chats at once**: you can open another chat while the AI is working. Only one chat changes the project at a time, the others wait for their turn. The chat history shows which chats are working or waiting for you.
+- **Long chats**: when a chat is getting long, the AI summarizes it to be able to continue. You can read this summary in the conversation.
 
 Your previous conversations are kept in the **chat history**, with the chats of the currently opened project listed first. From there you can reopen an earlier chat to continue it, or **rename**, **archive** and **delete** chats to keep your history tidy.
 
@@ -115,7 +128,7 @@ Your remaining AI usage is shown as a **percentage** near the message box (for e
 
 !!! tip
 
-    Keeping **Auto edit off** while you plan, and only switching it on to build an agreed-upon plan, is the best way to make your weekly usage go further.
+    Staying on **Ask** while you plan, and only switching to **Auto edit** to build an agreed-upon plan, is the best way to make your weekly usage go further.
 
 **Getting more AI usage**
 
@@ -134,7 +147,7 @@ If you've used up your allowance, you can:
 ## Good practices
 
 - **Be specific:** describe *what* you want and *how* it should behave, as if explaining your idea to a developer who has never seen your game. Give concrete values, and say what you *do* and *do not* want changed.
-- **Plan before you build:** with Auto edit off, discuss the mechanic and let the AI propose an approach. Once it clearly understands your goal, switch Auto edit on to build it.
+- **Plan before you build:** with **Ask**, discuss the mechanic and let the AI propose an approach. Once it clearly understands your goal, switch to **Auto edit** to build it.
 - **One chat per task:** start a new conversation for each new feature to keep things focused.
 - **Keep an eye on the work:** watch the steps and the plan. If something looks wrong, stop the AI and rephrase.
 - **Expect variation:** results can differ between attempts. Rephrasing often helps — and noting down prompts that worked well will sharpen your own process.
@@ -149,7 +162,7 @@ GDevelop AI is built on general-purpose Large Language Models (LLMs), which can 
 
 **GDevelop AI is not trained on your account's files or your individual projects.** Local and cloud projects are only accessible to the AI while you're actively using it in a conversation. Cloud projects are stored separately from the GDevelop AI infrastructure, which prevents access to them without your request.
 
-The AI also has **no access** to personal details such as your username, profile information, leaderboards, or analytics. It cannot browse the internet.
+When you ask for something related to your account or your published games, the AI can read the corresponding information from the GDevelop online services, like your profile, leaderboards, player feedback or analytics. It cannot browse the internet.
 
 **In all cases, your private data is never used to improve the AI.**
 
