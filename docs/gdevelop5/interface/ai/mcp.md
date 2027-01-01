@@ -45,6 +45,26 @@ Then start your agent (or reload its MCP servers). Ask it something like *"What'
 
     Writing events, and finding assets or extensions, use the GDevelop online services: stay **logged in** to your GDevelop account in the editor. The agent's own AI usage is billed by the provider of the agent (Anthropic, OpenAI, Google...), not by GDevelop.
 
+## Manage your published games
+
+Agents can also use the GDevelop online services with your account: build and publish your game, create leaderboards, read the feedback of your players or your analytics... For example, ask *"Where do my players stop playing, and what could I improve there?"*.
+
+!!! warning
+
+    GDevelop doesn't ask you to confirm what an external agent does, even to publish, delete something or use your credits. Use the permission settings of your agent to review these actions.
+
+## Use an agent without opening the editor
+
+An agent running GDevelop without a window, in a terminal or on a server, can't log in to your account. Give it a **personal access token** instead of your password:
+
+1. Open [your profile](/gdevelop5/interface/profile/) and click on **Manage tokens**.
+2. Create a token. Choose the smallest access that is enough: **Read only** to look at your games and their analytics, **Read and write** to also change and publish them, **Full access** to also delete things and spend your credits.
+3. Copy the token: it's shown only once. Then give it to GDevelop with an environment variable:
+
+```bash
+GDEVELOP_ACCESS_TOKEN=<token> gdevelop --mcp game.json
+```
+
 ## Good practices
 
 The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to any agent: be specific, plan before building, and check what the agent does. Also:
@@ -58,6 +78,8 @@ The advice for [GDevelop AI](/gdevelop5/interface/ai/#good-practices) applies to
 The connection is only possible from programs running on **your computer**, and only with the **access key** shown in the configuration. Anyone with this key can edit the projects opened in GDevelop: don't share it, and don't commit it in a public repository.
 
 If you think the access key was shared by mistake, open the setup window again (**Preferences** > **Ask AI** > **Set up**) and click on **Reset the access key**. The agents set up with the old key are disconnected: set them up again with the new configuration.
+
+Personal access tokens must be kept secret too. Prefer tokens with an expiry, use a different one for each tool, and **revoke** a token from your profile if it's not used anymore or was shared by mistake.
 
 To stop agents from connecting, turn off **Let AI agents connect to the editor and edit the opened project**.
 

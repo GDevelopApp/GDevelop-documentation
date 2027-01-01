@@ -116,6 +116,14 @@ Enter your code and press **Redeem**. It’s then applied in a few seconds to yo
 That’s it, the confirmation of your account will be shown. You’re ready to create incredible games!
 
 
+## Gifts
+
+Bundles, asset packs and game templates can be bought as a gift, with the **Gift** button on their page. You'll get a link to send to the person, who can use it to activate the gift on their own GDevelop account. Find this link again at any time in the purchases of your profile.
+
+## Personal access tokens
+
+Personal access tokens let an external AI agent or a script use your account without knowing your password. Read [how to use them with an AI agent](/gdevelop5/interface/ai/mcp/#use-an-agent-without-opening-the-editor).
+
 ## Contributions
 
 Here is a list of contributions you've made with extensions, examples, and assets that are available in the application. Each contribution is public and visible to the public through GDevelop by clicking on your username.

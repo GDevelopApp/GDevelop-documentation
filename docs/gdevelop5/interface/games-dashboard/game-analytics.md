@@ -12,16 +12,48 @@ Find the game you'd like to access on GDevelop home and click "Manage". Under th
 
 ## Interpreting game analytics
 
-The Game Analytics section provides the following metrics and indicators:
+The Game Analytics section shows how your game is doing over the chosen period, compared with the previous one. The most useful indicators are:
 
-![Game-Analytics](Game-Analytics.png)
+* **Players** and **new players:** How many people play your game, and how many discover it. A player is counted each day they play.
+* **Came back the next day** and **player retention:** The share of new players who play again in the days after their first one. This is a good sign that your game is worth coming back to.
+* **Left in the first minute:** The share of players who leave before 60 seconds. If it's high, look at the loading time and the very beginning of your game.
+* **Average play time** and **how long players stay:** The time spent in your game, and the share of players still playing after a few minutes.
+* **Average web loading time:** Many players leave before the game starts if it's too long to load. Reduce the size of your images, sounds and 3D models to improve it.
+* **Devices**, **countries**, **where players play** and **versions:** Useful to know if you should improve touch controls, translate your game, or if an update helped.
 
-* **1) Number of sessions:** Number of people who launched the game. Viewers are considered players when they stayed at least 60 seconds including loading screens.
-* **2) Bounce rate:** Percentage of people who leave before 60 seconds including loading screens.
-* **3) Average minutes per player:** Time spent by each player engaged with a game. The graphs show how this average stayed true across time.
-* **4) Number of players with more than X minutes:** Average of players still active after 15 minutes. This graph shows how long players stay in the game after X minutes. It helps to see if the players quit quickly or keep playing for a while.
-* **5) Percentage of players with more than X minutes:** Shows how long players stay in the game over time. The percentages are showing people playing for more than 3, 5, 10, and 15 minutes based on the best day. A higher value means better player retention on the day. This helps you understand when players are most engaged — and when they drop off quickly.
+Some indicators compare your game with average games and with the best ones, and are only shown once there are enough players for them to be meaningful.
 
+## Find where players stop playing
+
+The **Where players stop playing** section shows the scenes and levels reached by your players, and how many play sessions end at each one. The place losing the most players is highlighted: it's often the best thing to improve next. For example, a level where many players stop may be too hard, and a menu where they stop may be confusing.
+
+There is nothing to add to your game: scenes, and external layouts with a number in their name (like "Level 1" and "Level 2"), are followed automatically. Games exported before this feature was added must be exported again.
+
+The number of steps, the history and the versions of the game which can be compared depend on your subscription.
+
+You can also show what players do next, or only look at some play sessions: new players, players on a touch screen, those who completed a level...
+
+### Follow the steps of your game
+
+If your game has only a few scenes, for example because all the levels are in the same one, use the **Player analytics** actions in your events to tell what the player is doing:
+
+* **Mark a step of the game as reached** when the player starts a level, a race, a boss fight or opens a menu. Use it again when they retry.
+* **Mark a step of the game as completed** when they win or finish it. Players leaving after this are not considered as stuck at this step.
+* **Mark a step of the game as failed** when they lose.
+
+Steps can be reached in any order. For example, when a race starts, mark the step `"Desert"` with the group `"Track"` as reached. The analytics then show this track, and all the tracks together.
+
+### Record what players do
+
+Use **Record something that happened** to know what players choose or use: the car they drive, a power-up, the difficulty... You can then compare the players who did it with the others. Use **Record a number** for a score, a number of coins or a lap time.
+
+!!! warning
+
+    Never put the name, the email or anything else identifying a player in the names of steps or events.
+
+!!! tip
+
+    Make sure that these actions are run once when something happens (for example with the **Trigger once** condition), and not at every frame. Nothing is sent in previews: publish your game to see the results.
 
 !!! note
 
