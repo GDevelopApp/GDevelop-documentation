@@ -3,7 +3,7 @@ title: Use Claude Code, Cursor, Codex or other AI agents with GDevelop (MCP)
 ---
 # Use your own AI agent with GDevelop (MCP)
 
-If you already work with an AI agent like **Claude Code**, **Cursor**, **VS Code (Copilot)**, **Codex** or **Gemini CLI**, you can connect it to GDevelop. The agent can then explore and edit the game opened in the editor, with the same tools as [GDevelop AI](/gdevelop5/interface/ai/): creating scenes and objects, placing instances, adding behaviors and variables, writing events, running gameplay tests and saving the project.
+If you already work with an AI agent like **Claude Code**, **Cursor**, **VS Code (Copilot)**, **Codex** or **Gemini CLI**, you can connect it to GDevelop. The agent can then explore and edit the game opened in the editor, with the same tools as [GDevelop AI](/gdevelop5/interface/ai/): creating scenes and objects, placing instances, adding behaviors and variables, writing events, running gameplay tests, saving the project, building the game and managing its online services (leaderboards, player feedback, analytics...).
 
 Every change appears **live in the editor**, as if you made it yourself: you can watch the agent work, check what it did and keep editing alongside it.
 
@@ -60,6 +60,22 @@ The connection is only possible from programs running on **your computer**, and 
 If you think the access key was shared by mistake, open the setup window again (**Preferences** > **Ask AI** > **Set up**) and click on **Reset the access key**. The agents set up with the old key are disconnected: set them up again with the new configuration.
 
 To stop agents from connecting, turn off **Let AI agents connect to the editor and edit the opened project**.
+
+## Personal access tokens
+
+An agent running GDevelop without a window (in a terminal or on a server), or a script calling the GDevelop API, can't log in to your account. Give it a **personal access token** instead of your password:
+
+1. Open your [GDevelop profile](/gdevelop5/interface/profile) and click on **Manage tokens**, next to **Personal access tokens**.
+2. Create a token, choosing its name, its access and when it expires:
+    - **Read only**: see your games, their analytics, feedback and earnings.
+    - **Read and write**: also change and publish your games.
+    - **Full access**: also delete things and spend your credits.
+3. Copy the token right away: it's only shown once.
+4. Give it to GDevelop in the `GDEVELOP_ACCESS_TOKEN` environment variable. A script calling the GDevelop API sends it in the `Authorization: Bearer <token>` header.
+
+!!! warning
+
+    Anyone with a token can use your account within the access you chose. Create one token for each tool, with only the access it needs and an expiry, and **revoke** it from the same window if it's not used anymore or was shared by mistake.
 
 ## Troubleshooting
 

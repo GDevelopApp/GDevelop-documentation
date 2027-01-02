@@ -32,6 +32,10 @@ In an open world or a racing game, a short shadow distance leaves the trees and 
 
 The objects far away must then be drawn a second time to compute their shadows. This is usually worth it for landscapes, but it can be slow in scenes with a lot of objects casting shadows. Disable the shadows of small objects, like grass or pebbles, and consider doing without distant shadows on mobile phones.
 
+### Shadow quality adapted to the device
+
+Choose **Automatic** as the **Shadow quality** to use precise shadows on powerful devices, and faster ones on devices that are too slow. Distant shadows are then only drawn when the quality is high. See [how to adapt the graphics quality](/gdevelop5/tutorials/how-to-debug-poor-performance/#adapt-the-graphics-quality-to-the-device).
+
 ## Light shafts
 
 The **Light shafts** layer effect shows the rays of the sun in the air: between the trees of a forest, through a window, or around a building at sunset.
