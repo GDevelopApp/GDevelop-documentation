@@ -28,6 +28,18 @@ The toolbar will be different inside of this tab, with buttons aligned to the ri
 
 ![](/gdevelop5/interface/project-manager/resources/pasted/20230309-210717.png)
 
+### Browsing resources by folder
+
+If the files of your project are organized in folders, use the buttons next to the search bar to switch between the **list view** and the **folder view**.
+
+### Finding where a resource is used
+
+When a resource is selected, the properties panel shows the objects using it, as well as its other usages (in events, the icons of the game, the loading screen...). Click on an object to open it. This is useful before replacing or removing a resource.
+
+### Previewing 3D models
+
+When a 3D model is selected, you can turn around it and zoom in its preview to check it from every side.
+
 ### Editing the file path
 
 **File path** is the location where the resource is located on your computer.

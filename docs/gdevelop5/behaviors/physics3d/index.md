@@ -140,6 +140,16 @@ Cars with greater friction can turn at higher speed without slipping. The fricti
 
 	**Gravity scale** and **mass override** also change how cars slip. Make sure you have followed the steps described in the above sections first.
 
+### Setup how the steering feels
+
+Turning the wheels completely at high speed makes cars hard to control. Set a **max cornering force** to reduce the steering as the car goes faster: a value around `2` feels like an arcade racing game. The **steer return speed** sets how fast the wheels straighten when the player releases the steering.
+
+### Setup the suspension
+
+- Increase the **suspension frequency** for a stiff sport car, or reduce it for a soft off-road one. It should also be increased when the gravity scale is greater, otherwise the car may rest on its suspension stops.
+- Increase the **suspension damping** if the car bounces too much after a jump.
+- Increase the **suspension travel** to let the wheels move more on bumpy grounds.
+
 ### Setup how fast cars move
 
 You set the **engine inertia** to adjust how fast the car accelerate:
@@ -150,6 +160,8 @@ You set the **engine inertia** to adjust how fast the car accelerate:
 The **max engine speed** allows to adjust how fast a car can go.
 
 The **max engine torque** allows to climb slopes faster.
+
+Cars change gears automatically. Reduce the **gear switch duration** to lose less speed at each change, and adjust the **engine speed to shift up** and **to shift down** to choose when it happens.
 
 !!! tip
 

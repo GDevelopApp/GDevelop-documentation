@@ -134,6 +134,7 @@ Instead of showing the full lobbies UI, you can use **Quick join** to instantly 
 - The action **Join a specific lobby by its ID** lets you send a player directly to a known lobby (for invite links or friend sessions). Use the **Current lobby ID** expression to obtain the lobby ID from the host and share it with others.
 
 Use the condition **Is searching for a lobby to join** to know if the quick join is still in progress, and **Quick join failed to join a lobby** to detect failure (for example to show an error message or open the full lobby screen instead).
+Use the action **Cancel lobby join** to let the player give up while a lobby is being joined, for example with a "Cancel" button on your own waiting screen.
 The expression **Quick join failure reason** returns `'FULL'` when all lobbies are full, `'NOT_ENOUGH_PLAYERS'` when the lobby requires more players to start, or `'UNKNOWN'` for other errors.
 
 ### Letting players join a game in progress
@@ -248,7 +249,11 @@ By default, all behaviors of an object are synchronized across the network. This
 
 Some behaviors, however, might not need to be synchronized across the network. For instance, if you have a behavior that is very specific to the current player, like a behavior that controls the camera, you might want to disable the synchronization of this behavior.
 
-To do this, you can use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
+The simplest way is to click the network icon shown next to the name of the behavior, in the list of behaviors of an object having the **Multiplayer object** behavior. The behavior is then not synchronized: enabling, disabling or changing it does not affect the other players. This is useful for behaviors handling the inputs of the player, like the keyboard, gamepad or touch "mappers": you can deactivate them on the objects owned by other players.
+
+If you [create your own behavior](/gdevelop5/behaviors/events-based-behaviors), you can choose if it's **synchronized over the network by default** in its configuration.
+
+To do this during the game, you can use the action **Disable behavior synchronization** on the game of the player who owns the synchronized object, then on the other players's games you can disable the behavior.
 It will result in it being disabled on the other players' games, but still active on the player's game.
 
 !!! note
@@ -358,6 +363,14 @@ If a player is disconnected or close the game, other players will be notified (t
 
 If the host quits the game, the lobby game will be ended for all players.
 Note that each player's scene will keep running unless you use the condition to check for lobby game ending (usually, to redirect to a menu or back to the lobbies).
+
+If the network of a player is only interrupted for a short time, they stay in the game.
+
+### Inactive players
+
+When players can't be connected directly to each other, their data goes through a relay server. In this case, a player who doesn't touch anything for several minutes is warned, then disconnected from the lobby game. The host is never disconnected this way.
+
+If players can stay a long time without playing, in a turn-based game for instance, increase this delay with the action **Inactivity duration before disconnection**.
 
 ### Adjusting the synchronization rate
 
